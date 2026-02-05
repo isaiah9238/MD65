@@ -2,16 +2,24 @@
 
 ## Overview
 
-This is a "Component Showcase" application. It's a living gallery of UI components, implemented using various libraries and styling techniques. The goal of this project is to be an educational tool for the AI assistant, allowing it to explore and demonstrate different approaches to building modern user interfaces.
+This is a multi-feature application that serves as an educational tool for the AI assistant. It includes:
+
+1.  **Component Showcase:** A living gallery of UI components to explore different libraries and styling techniques.
+2.  **Interactive Light Show:** A visually engaging feature to explore dynamic styling, animation, and user interaction in React.
 
 ## Current State
 
-This is a new project. The basic project structure is in place, but no features have been implemented yet.
+The Component Showcase for Material-UI is implemented. The basic routing and navigation structure is in place. The initial version of the Light Show is complete.
 
 ## Plan
 
-1.  **Set up the basic application structure:** This will include installing necessary dependencies for routing and a component library.
-2.  **Choose a starting component library:** We'll start with a popular and versatile library like Material-UI (MUI).
-3.  **Implement the initial UI:** We'll create a basic layout with a navigation bar to switch between different component showcases and a main content area.
-4.  **Build the first showcase:** We'll start by adding and styling a few common MUI components.
-5.  **Iterate and expand:** We'll continue to add more component libraries, styling methods, and advanced React features to make the application a comprehensive educational resource.
+1.  **Enhance the Light Show Feature:**
+    *   **Implement a "Black Light" Theme:** Update the color scheme of the Light Show to use deep purples and fluorescent colors, creating a black light effect. This involves modifying the CSS for the lights, background, and controls.
+
+2.  **Integrate the New Feature:**
+    *   Add a link to the "Light Show" in the main navigation bar.
+    *   Add the corresponding route in `App.tsx`.
+
+3.  **Expand and Iterate:**
+    *   Continuously add more components to the showcase.
+    *   Enhance the light show with more complex animations and user interactions.
