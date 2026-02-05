@@ -6,7 +6,6 @@
   # Use https://search.nixos.org/packages to find packages
   packages = [
     pkgs.nodejs_20
-    chicken-5.3.0
   ];
   # Sets environment variables in the workspace
   env = {};
