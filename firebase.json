@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "target": "ai-prototype",
     "public": "dist",
     "ignore": [
       "firebase.json",
