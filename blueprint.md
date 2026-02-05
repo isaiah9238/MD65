@@ -9,17 +9,14 @@ This is a multi-feature application that serves as an educational tool for the A
 
 ## Current State
 
-The Component Showcase for Material-UI is implemented. The basic routing and navigation structure is in place. The initial version of the Light Show is complete.
+The Component Showcase for Material-UI is implemented. The basic routing and navigation structure is in place. The initial version of the Light Show is complete, but it lacks engaging animations.
 
 ## Plan
 
-1.  **Enhance the Light Show Feature:**
-    *   **Implement a "Black Light" Theme:** Update the color scheme of the Light Show to use deep purples and fluorescent colors, creating a black light effect. This involves modifying the CSS for the lights, background, and controls.
+1.  **Enhance the Light Show Feature with Interactive Animations:**
+    *   **Implement Multiple Animation Patterns:** Create a variety of new animation patterns, such as "Wave," "Pulse," and "Rain," to make the light show more dynamic and visually interesting.
+    *   **Add User Controls for Patterns:** Implement UI controls (e.g., buttons) to allow the user to switch between different animation patterns.
 
-2.  **Integrate the New Feature:**
-    *   Add a link to the "Light Show" in the main navigation bar.
-    *   Add the corresponding route in `App.tsx`.
-
-3.  **Expand and Iterate:**
+2.  **Expand and Iterate:**
     *   Continuously add more components to the showcase.
-    *   Enhance the light show with more complex animations and user interactions.
+    *   Enhance the light show with more complex animations and user interactions, such as color and speed controls.
