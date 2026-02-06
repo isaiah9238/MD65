@@ -1,133 +1,69 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useRef, useEffect } from 'react';
 import './LightShow.css';
 
-const GRID_SIZE = 10;
-
-// Animation patterns
-const PATTERNS = {
-  RANDOM: 'Random',
-  WAVE: 'Wave',
-  PULSE: 'Pulse',
-  RAIN: 'Rain',
-};
+const CANVAS_WIDTH = 1000;
+const CANVAS_HEIGHT = 1000;
 
 const LightShow: React.FC = () => {
-  const [lights, setLights] = useState<boolean[][]>(
-    Array(GRID_SIZE).fill(Array(GRID_SIZE).fill(false))
-  );
-  const [isRunning, setIsRunning] = useState<boolean>(true);
-  const [pattern, setPattern] = useState<string>(PATTERNS.RANDOM);
-  const [step, setStep] = useState<number>(0);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const animationFrameId = useRef<number | null>(null);
+  const startTime = useRef<number>(Date.now());
 
-  const clearLights = () => {
-    setLights(Array(GRID_SIZE).fill(Array(GRID_SIZE).fill(false)));
-  };
+  const draw = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
-  const animate = useCallback(() => {
-    setStep(prev => prev + 1);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    switch (pattern) {
-      case PATTERNS.WAVE:
-        setLights(prev => {
-          const newLights = prev.map(row => [...row]);
-          const wavePosition = step % (GRID_SIZE * 2);
-          for (let i = 0; i < GRID_SIZE; i++) {
-            for (let j = 0; j < GRID_SIZE; j++) {
-              newLights[i][j] = (i + j) % GRID_SIZE === wavePosition % GRID_SIZE;
-            }
-          }
-          return newLights;
-        });
-        break;
+    const time = (Date.now() - startTime.current) / 1000;
 
-      case PATTERNS.PULSE:
-        setLights(prev => {
-          const newLights = prev.map(row => [...row]);
-          const pulseState = Math.floor(step / 2) % 2 === 0;
-          for (let i = 0; i < GRID_SIZE; i++) {
-            for (let j = 0; j < GRID_SIZE; j++) {
-              newLights[i][j] = pulseState;
-            }
-          }
-          return newLights;
-        });
-        break;
+    ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-      case PATTERNS.RAIN:
-        setLights(prev => {
-          const newLights = prev.map(row => [...row]);
-          // Shift all rows down
-          for (let i = GRID_SIZE - 1; i > 0; i--) {
-            for (let j = 0; j < GRID_SIZE; j++) {
-              newLights[i][j] = newLights[i - 1][j];
-            }
-          }
-          // Add new "raindrops" at the top
-          for (let j = 0; j < GRID_SIZE; j++) {
-            newLights[0][j] = Math.random() < 0.1;
-          }
-          return newLights;
-        });
-        break;
+    ctx.fillStyle = 'black';
+    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-      case PATTERNS.RANDOM:
-      default:
-        setLights(prevLights => {
-          const newLights = prevLights.map(row => [...row]);
-          const randomRow = Math.floor(Math.random() * GRID_SIZE);
-          const randomCol = Math.floor(Math.random() * GRID_SIZE);
-          newLights[randomRow][randomCol] = !newLights[randomRow][randomCol];
-          return newLights;
-        });
-        break;
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+
+    const frequency = 0.01;
+    const amplitude = 100;
+    const speed = 1;
+
+    for (let x = 0; x < CANVAS_WIDTH; x++) {
+      const y = CANVAS_HEIGHT / 2 + Math.sin(x * frequency + time * speed) * amplitude;
+      if (x === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
     }
-  }, [pattern, step]);
+    ctx.stroke();
+
+    animationFrameId.current = requestAnimationFrame(draw);
+  };
 
   useEffect(() => {
-    if (!isRunning) return;
+    const canvas = canvasRef.current;
+    if (canvas) {
+      canvas.width = CANVAS_WIDTH;
+      canvas.height = CANVAS_HEIGHT;
+    }
 
-    const interval = setInterval(animate, 100);
+    animationFrameId.current = requestAnimationFrame(draw);
 
-    return () => clearInterval(interval);
-  }, [isRunning, animate]);
-
-  const handlePatternChange = (newPattern: string) => {
-    setPattern(newPattern);
-    setStep(0);
-    clearLights();
-  };
+    return () => {
+      if (animationFrameId.current) {
+        cancelAnimationFrame(animationFrameId.current);
+      }
+    };
+  }, []);
 
   return (
     <div className="light-show-container">
-      <h1 className="title">Light Show</h1>
-      <div className="controls">
-        {Object.values(PATTERNS).map(p => (
-          <button
-            key={p}
-            onClick={() => handlePatternChange(p)}
-            className={`control-button ${pattern === p ? 'active' : ''}`}>
-            {p}
-          </button>
-        ))}
-        <button onClick={() => setIsRunning(prev => !prev)} className="control-button">
-          {isRunning ? 'Pause' : 'Play'}
-        </button>
-        <button onClick={clearLights} className="control-button">
-          Clear
-        </button>
-      </div>
-      <div className="grid">
-        {lights.map((row, rowIndex) => (
-          <div key={rowIndex} className="row">
-            {row.map((isOn, colIndex) => (
-              <div
-                key={colIndex}
-                className={`light ${isOn ? 'on' : ''}`}
-              />
-            ))}
-          </div>
-        ))}
-      </div>
+      <h1 className="title">High-Performance Canvas Light Show</h1>
+      <canvas ref={canvasRef} />
     </div>
   );
 };
