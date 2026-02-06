@@ -1,53 +1,73 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import './AiLightShow.css';
+import { FONT } from './font';
 
-const words = ['A', 'HI', 'CODE', 'GEMINI'];
+const words = [
+  'HELLO', 'WORLD', 'REACT', 'GEMINI', 'PIXEL', 'CODE', 'SPACE', 'EARTH', 'WATER', 'FIRE',
+  'LIGHT', 'SOUND', 'HORSE', 'MUSIC', 'DREAM', 'POWER', 'MAGIC', 'FUTURE', 'CLOUD', 'OCEAN'
+];
+const GRID_SIZE = 32;
+
+// --- Helper function to render a word on the grid ---
+const renderWord = (word: string): boolean[] => {
+  const grid = Array(GRID_SIZE * GRID_SIZE).fill(false);
+  let x = 2; // Starting x position
+  const y = 10; // Starting y position
+
+  for (const char of word) {
+    const letter = FONT[char];
+    if (letter) {
+      for (let row = 0; row < letter.length; row++) {
+        for (let col = 0; col < letter[row].length; col++) {
+          if (letter[row][col] === 1) {
+            const index = (y + row) * GRID_SIZE + (x + col);
+            if (index < grid.length) {
+              grid[index] = true;
+            }
+          }
+        }
+      }
+      x += letter[0].length + 1; // Move to the next letter position
+    }
+  }
+  return grid;
+};
 
 const AiLightShow: React.FC = () => {
-  const [level, setLevel] = useState(0);
-  const [lights, setLights] = useState([false]);
+  const [currentWord, setCurrentWord] = useState('');
+  const [lights, setLights] = useState<boolean[]>([]);
   const [userInput, setUserInput] = useState('');
-  const [message, setMessage] = useState('');
-  const [gameOver, setGameOver] = useState(false);
+  const [message, setMessage] = useState('The AI is drawing a word...');
+
+  const chooseNewWord = useCallback(() => {
+    const newWord = words[Math.floor(Math.random() * words.length)];
+    setCurrentWord(newWord);
+    setLights(renderWord(newWord));
+    setUserInput('');
+    setMessage('A new word has been drawn. What is it?');
+  }, []);
 
   useEffect(() => {
-    const word = words[level];
-    if (word) {
-      const newLights = word.split('').map(char => char === ' ' ? false : true);
-      setLights(newLights);
-    }
-  }, [level]);
+    chooseNewWord();
+  }, [chooseNewWord]);
 
   const handleUserInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     setUserInput(e.target.value.toUpperCase());
   };
 
   const handleSubmit = () => {
-    if (userInput === words[level]) {
-      if (level < words.length - 1) {
-        setLevel(level + 1);
-        setUserInput('');
-        setMessage('Correct! Level up!');
-      } else {
-        setMessage('You are a master communicator!');
-        setGameOver(true);
-      }
+    if (userInput === currentWord) {
+      setMessage('Correct! You are a master decoder!');
+      setTimeout(chooseNewWord, 2000); // Move to the next word after 2 seconds
     } else {
       setMessage('Incorrect. Try again.');
     }
   };
 
-  const handleRestart = () => {
-    setLevel(0);
-    setUserInput('');
-    setMessage('');
-    setGameOver(false);
-  }
-
   return (
     <div className="ai-light-show">
-      <h1>AI Light Show</h1>
-      <p>Level: {level + 1}</p>
+      <h1>AI Pixel Show</h1>
+      <p className="message">{message}</p>
       <div className="light-grid">
         {lights.map((isOn, index) => (
           <div key={index} className={`light ${isOn ? 'on' : 'off'}`} />
@@ -58,13 +78,13 @@ const AiLightShow: React.FC = () => {
           type="text"
           value={userInput}
           onChange={handleUserInput}
-          placeholder="Enter your message..."
-          disabled={gameOver}
+          placeholder="Decode the drawing..."
         />
-        <button onClick={handleSubmit} disabled={gameOver}>Send</button>
+        <button onClick={handleSubmit}>Submit</button>
       </div>
-      {message && <p className="message">{message}</p>}
-      {gameOver && <button onClick={handleRestart}>Play Again</button>}
+      <button onClick={chooseNewWord} style={{ marginTop: '10px' }}>
+        Next Word
+      </button>
     </div>
   );
 };
