@@ -1,7 +1,8 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import Home from './pages/Home';
 import MuiShowcase from './pages/MuiShowcase';
-import LightShow from './pages/LightShow'; // Import the new component
+import LightShow from './pages/LightShow';
+import AiLightShow from './pages/AiLightShow';
 import './App.css';
 
 function App() {
@@ -16,7 +17,10 @@ function App() {
             <Link to="/mui">Material-UI</Link>
           </li>
           <li>
-            <Link to="/lightshow">Light Show</Link> {/* Add the new link */}
+            <Link to="/lightshow">Light Show</Link>
+          </li>
+          <li>
+            <Link to="/ai-lightshow">AI Light Show</Link>
           </li>
         </ul>
       </nav>
@@ -24,7 +28,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/mui" element={<MuiShowcase />} />
-          <Route path="/lightshow" element={<LightShow />} /> {/* Add the new route */}
+          <Route path="/lightshow" element={<LightShow />} />
+          <Route path="/ai-lightshow" element={<AiLightShow />} />
         </Routes>
       </div>
     </BrowserRouter>

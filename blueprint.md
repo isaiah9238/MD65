@@ -2,21 +2,42 @@
 
 ## Overview
 
-This is a multi-feature application that serves as an educational tool for the AI assistant. It includes:
+This project is a React-based web application that showcases various interactive components and features. It's designed to be a playground for exploring different front-end technologies and design patterns.
 
-1.  **Component Showcase:** A living gallery of UI components to explore different libraries and styling techniques.
-2.  **Interactive Light Show:** A visually engaging feature to explore dynamic styling, animation, and user interaction in React.
+## Current Features
 
-## Current State
+### Component Showcase
 
-The Component Showcase for Material-UI is implemented. The basic routing and navigation structure is in place. The initial version of the Light Show is complete, but it lacks engaging animations.
+*   A page that displays a collection of Material-UI components.
+*   Serves as a reference for the available UI elements and their usage.
 
-## Plan
+### Interactive Light Show
 
-1.  **Enhance the Light Show Feature with Interactive Animations:**
-    *   **Implement Multiple Animation Patterns:** Create a variety of new animation patterns, such as "Wave," "Pulse," and "Rain," to make the light show more dynamic and visually interesting.
-    *   **Add User Controls for Patterns:** Implement UI controls (e.g., buttons) to allow the user to switch between different animation patterns.
+*   A simple light show with a grid of lights that change color.
+*   The animation is currently basic and lacks engagement.
 
-2.  **Expand and Iterate:**
-    *   Continuously add more components to the showcase.
-    *   Enhance the light show with more complex animations and user interactions, such as color and speed controls.
+## New Feature: Generative AI Light Show
+
+### Overview
+
+A generative AI light show that communicates with the user through a series of lights. The user starts with one light and acquires more as they successfully communicate with the AI.
+
+### Plan
+
+1.  **Create a new page:**
+    *   `src/pages/AiLightShow.tsx`
+    *   `src/pages/AiLightShow.css`
+2.  **Add navigation:**
+    *   Update `src/App.tsx` to include a route to the new page.
+3.  **Build the UI:**
+    *   Create a container for the lights.
+    *   Add a text input for the user to communicate with the AI.
+    *   Add a button to submit the user's input.
+4.  **Implement the AI logic:**
+    *   Create a state management system to track the lights, level, and user input.
+    *   Develop a "light code" that the AI will use to communicate.
+    *   Implement a progression system that adds more lights as the user successfully communicates with the AI.
+5.  **Styling:**
+    *   Use a dark theme to make the lights stand out.
+    *   Add a "glowing" effect to the lights.
+    *   Use CSS transitions to create smooth animations.
