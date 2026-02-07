@@ -3,6 +3,7 @@ import Home from './pages/Home';
 import MuiShowcase from './pages/MuiShowcase';
 import LightShow from './pages/LightShow';
 import AiLightShow from './pages/AiLightShow';
+import FactorialSpiral from './pages/FactorialSpiral';
 import './App.css';
 
 function App() {
@@ -22,6 +23,9 @@ function App() {
           <li>
             <Link to="/ai-lightshow">AI Light Show</Link>
           </li>
+          <li>
+            <Link to="/factorial-spiral">Factorial Spiral</Link>
+          </li>
         </ul>
       </nav>
       <div className="content">
@@ -30,6 +34,7 @@ function App() {
           <Route path="/mui" element={<MuiShowcase />} />
           <Route path="/lightshow" element={<LightShow />} />
           <Route path="/ai-lightshow" element={<AiLightShow />} />
+          <Route path="/factorial-spiral" element={<FactorialSpiral />} />
         </Routes>
       </div>
     </BrowserRouter>
