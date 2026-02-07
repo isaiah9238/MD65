@@ -4,6 +4,7 @@ import MuiShowcase from './pages/MuiShowcase';
 import LightShow from './pages/LightShow';
 import AiLightShow from './pages/AiLightShow';
 import FactorialSpiral from './pages/FactorialSpiral';
+import PolygonGenerator from './pages/PolygonGenerator';
 import './App.css';
 
 function App() {
@@ -26,6 +27,9 @@ function App() {
           <li>
             <Link to="/factorial-spiral">Factorial Spiral</Link>
           </li>
+          <li>
+            <Link to="/polygon-generator">Polygon Generator</Link>
+          </li>
         </ul>
       </nav>
       <div className="content">
@@ -35,6 +39,7 @@ function App() {
           <Route path="/lightshow" element={<LightShow />} />
           <Route path="/ai-lightshow" element={<AiLightShow />} />
           <Route path="/factorial-spiral" element={<FactorialSpiral />} />
+          <Route path="/polygon-generator" element={<PolygonGenerator />} />
         </Routes>
       </div>
     </BrowserRouter>
