@@ -41,6 +41,17 @@ const LightShow: React.FC = () => {
     }
     ctx.stroke();
 
+    ctx.beginPath();
+    for (let x = 0; x < CANVAS_WIDTH; x++) {
+      const y = CANVAS_HEIGHT / 2 + Math.sin(x * frequency - time * speed) * amplitude;
+      if (x === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+    }
+    ctx.stroke();
+
     animationFrameId.current = requestAnimationFrame(draw);
   };
 
