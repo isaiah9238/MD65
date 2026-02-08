@@ -25,6 +25,19 @@ const LightShow: React.FC = () => {
 
     ctx.strokeStyle = 'white';
     ctx.lineWidth = 2;
+
+    // Draw vertical line
+    ctx.beginPath();
+    ctx.moveTo(CANVAS_WIDTH / 2, 0);
+    ctx.lineTo(CANVAS_WIDTH / 2, CANVAS_HEIGHT);
+    ctx.stroke();
+
+    // Draw horizontal line
+    ctx.beginPath();
+    ctx.moveTo(0, CANVAS_HEIGHT / 2);
+    ctx.lineTo(CANVAS_WIDTH, CANVAS_HEIGHT / 2);
+    ctx.stroke();
+
     ctx.beginPath();
 
     const frequency = 0.01;
