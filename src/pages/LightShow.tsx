@@ -23,6 +23,23 @@ const LightShow: React.FC = () => {
     ctx.fillStyle = 'black';
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
+    // Draw grid lines
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+    ctx.lineWidth = 1;
+    const gridSize = 50;
+    for (let x = 0; x < CANVAS_WIDTH; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, CANVAS_HEIGHT);
+        ctx.stroke();
+    }
+    for (let y = 0; y < CANVAS_HEIGHT; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(CANVAS_WIDTH, y);
+        ctx.stroke();
+    }
+
     ctx.strokeStyle = 'white';
     ctx.lineWidth = 2;
 
@@ -87,7 +104,14 @@ const LightShow: React.FC = () => {
   return (
     <div className="light-show-container">
       <h1 className="title">High-Performance Canvas Light Show</h1>
+      <p className="message">Go right</p>
       <canvas ref={canvasRef} />
+      <div className="keyboard">
+        <button>&larr;</button>
+        <button>&uarr;</button>
+        <button>&darr;</button>
+        <button>&rarr;</button>
+      </div>
     </div>
   );
 };
