@@ -7,90 +7,91 @@ const CANVAS_HEIGHT = 1000;
 const LightShow: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationFrameId = useRef<number | null>(null);
-  const startTime = useRef<number>(Date.now());
+  const startTime = useRef<number | null>(null);
 
-  const draw = () => {
+  useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const time = (Date.now() - startTime.current) / 1000;
+    const draw = () => {
+        if (startTime.current === null) {
+            startTime.current = Date.now();
+        }
 
-    ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+        const time = (Date.now() - startTime.current) / 1000;
 
-    ctx.fillStyle = 'black';
-    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+        ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-    // Draw grid lines
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-    ctx.lineWidth = 1;
-    const gridSize = 50;
-    for (let x = 0; x < CANVAS_WIDTH; x += gridSize) {
+        ctx.fillStyle = 'black';
+        ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+        // Draw grid lines
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+        ctx.lineWidth = 1;
+        const gridSize = 50;
+        for (let x = 0; x < CANVAS_WIDTH; x += gridSize) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, CANVAS_HEIGHT);
+            ctx.stroke();
+        }
+        for (let y = 0; y < CANVAS_HEIGHT; y += gridSize) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(CANVAS_WIDTH, y);
+            ctx.stroke();
+        }
+
+        ctx.strokeStyle = 'white';
+        ctx.lineWidth = 2;
+
+        // Draw vertical line
         ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, CANVAS_HEIGHT);
+        ctx.moveTo(CANVAS_WIDTH / 2, 0);
+        ctx.lineTo(CANVAS_WIDTH / 2, CANVAS_HEIGHT);
         ctx.stroke();
-    }
-    for (let y = 0; y < CANVAS_HEIGHT; y += gridSize) {
+
+        // Draw horizontal line
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(CANVAS_WIDTH, y);
+        ctx.moveTo(0, CANVAS_HEIGHT / 2);
+        ctx.lineTo(CANVAS_WIDTH, CANVAS_HEIGHT / 2);
         ctx.stroke();
-    }
 
-    ctx.strokeStyle = 'white';
-    ctx.lineWidth = 2;
+        ctx.beginPath();
 
-    // Draw vertical line
-    ctx.beginPath();
-    ctx.moveTo(CANVAS_WIDTH / 2, 0);
-    ctx.lineTo(CANVAS_WIDTH / 2, CANVAS_HEIGHT);
-    ctx.stroke();
+        const frequency = 0.01;
+        const amplitude = 100;
+        const speed = 1;
 
-    // Draw horizontal line
-    ctx.beginPath();
-    ctx.moveTo(0, CANVAS_HEIGHT / 2);
-    ctx.lineTo(CANVAS_WIDTH, CANVAS_HEIGHT / 2);
-    ctx.stroke();
+        for (let x = 0; x < CANVAS_WIDTH; x++) {
+          const y = CANVAS_HEIGHT / 2 + Math.sin(x * frequency + time * speed) * amplitude;
+          if (x === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+        ctx.stroke();
 
-    ctx.beginPath();
+        ctx.beginPath();
+        for (let x = 0; x < CANVAS_WIDTH; x++) {
+          const y = CANVAS_HEIGHT / 2 + Math.sin(x * frequency - time * speed) * amplitude;
+          if (x === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+        ctx.stroke();
 
-    const frequency = 0.01;
-    const amplitude = 100;
-    const speed = 1;
-
-    for (let x = 0; x < CANVAS_WIDTH; x++) {
-      const y = CANVAS_HEIGHT / 2 + Math.sin(x * frequency + time * speed) * amplitude;
-      if (x === 0) {
-        ctx.moveTo(x, y);
-      } else {
-        ctx.lineTo(x, y);
+        animationFrameId.current = requestAnimationFrame(draw);
       }
-    }
-    ctx.stroke();
 
-    ctx.beginPath();
-    for (let x = 0; x < CANVAS_WIDTH; x++) {
-      const y = CANVAS_HEIGHT / 2 + Math.sin(x * frequency - time * speed) * amplitude;
-      if (x === 0) {
-        ctx.moveTo(x, y);
-      } else {
-        ctx.lineTo(x, y);
-      }
-    }
-    ctx.stroke();
-
-    animationFrameId.current = requestAnimationFrame(draw);
-  };
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (canvas) {
-      canvas.width = CANVAS_WIDTH;
-      canvas.height = CANVAS_HEIGHT;
-    }
+    canvas.width = CANVAS_WIDTH;
+    canvas.height = CANVAS_HEIGHT;
 
     animationFrameId.current = requestAnimationFrame(draw);
 

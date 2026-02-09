@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import './AiLightShow.css';
 import { FONT } from './font';
 
@@ -34,59 +34,62 @@ const renderWord = (word: string): boolean[] => {
 };
 
 const AiLightShow: React.FC = () => {
-  const [currentWord, setCurrentWord] = useState('');
-  const [lights, setLights] = useState<boolean[]>([]);
-  const [userInput, setUserInput] = useState('');
-  const [message, setMessage] = useState('The AI is drawing a word...');
+    const [gameState, setGameState] = useState(() => {
+        const initialWord = words[Math.floor(Math.random() * words.length)];
+        return {
+            currentWord: initialWord,
+            lights: renderWord(initialWord),
+            message: 'A new word has been drawn. What is it?',
+        };
+    });
+    const [userInput, setUserInput] = useState('');
 
-  const chooseNewWord = useCallback(() => {
-    const newWord = words[Math.floor(Math.random() * words.length)];
-    setCurrentWord(newWord);
-    setLights(renderWord(newWord));
-    setUserInput('');
-    setMessage('A new word has been drawn. What is it?');
-  }, []);
+    const chooseNewWord = useCallback(() => {
+        const newWord = words[Math.floor(Math.random() * words.length)];
+        setGameState({
+            currentWord: newWord,
+            lights: renderWord(newWord),
+            message: 'A new word has been drawn. What is it?',
+        });
+        setUserInput('');
+    }, []);
 
-  useEffect(() => {
-    chooseNewWord();
-  }, [chooseNewWord]);
+    const handleUserInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setUserInput(e.target.value.toUpperCase());
+    };
 
-  const handleUserInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setUserInput(e.target.value.toUpperCase());
-  };
+    const handleSubmit = () => {
+        if (userInput === gameState.currentWord) {
+            setGameState(prev => ({ ...prev, message: 'Correct! You are a master decoder!' }));
+            setTimeout(chooseNewWord, 2000); // Move to the next word after 2 seconds
+        } else {
+            setGameState(prev => ({ ...prev, message: 'Incorrect. Try again.' }));
+        }
+    };
 
-  const handleSubmit = () => {
-    if (userInput === currentWord) {
-      setMessage('Correct! You are a master decoder!');
-      setTimeout(chooseNewWord, 2000); // Move to the next word after 2 seconds
-    } else {
-      setMessage('Incorrect. Try again.');
-    }
-  };
-
-  return (
-    <div className="ai-light-show">
-      <h1>AI Pixel Show</h1>
-      <p className="message">{message}</p>
-      <div className="light-grid">
-        {lights.map((isOn, index) => (
-          <div key={index} className={`light ${isOn ? 'on' : 'off'}`} />
-        ))}
-      </div>
-      <div className="controls">
-        <input
-          type="text"
-          value={userInput}
-          onChange={handleUserInput}
-          placeholder="Decode the drawing..."
-        />
-        <button onClick={handleSubmit}>Submit</button>
-      </div>
-      <button onClick={chooseNewWord} style={{ marginTop: '10px' }}>
-        Next Word
-      </button>
-    </div>
-  );
+    return (
+        <div className="ai-light-show">
+            <h1>AI Pixel Show</h1>
+            <p className="message">{gameState.message}</p>
+            <div className="light-grid">
+                {gameState.lights.map((isOn, index) => (
+                    <div key={index} className={`light ${isOn ? 'on' : 'off'}`} />
+                ))}
+            </div>
+            <div className="controls">
+                <input
+                    type="text"
+                    value={userInput}
+                    onChange={handleUserInput}
+                    placeholder="Decode the drawing..."
+                />
+                <button onClick={handleSubmit}>Submit</button>
+            </div>
+            <button onClick={chooseNewWord} style={{ marginTop: '10px' }}>
+                Next Word
+            </button>
+        </div>
+    );
 };
 
 export default AiLightShow;

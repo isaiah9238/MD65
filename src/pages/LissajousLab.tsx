@@ -1,16 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 
 const LissajousLab = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [baseFreq, setBaseFreq] = useState(0.05);
 
   // Define the "Taught" Frequencies
-  const waves = [
+  const waves = useMemo(() => [
     { id: 'Fundamental', freqRatio: 1, color: '#00ff00', opacity: 0.8 },
     { id: 'Harmony (5th)', freqRatio: 1.5, color: '#0088ff', opacity: 0.6 },
     { id: 'Octave', freqRatio: 2, color: '#ff00ff', opacity: 0.4 },
     { id: 'Dissonance', freqRatio: 1.1, color: '#ff8800', opacity: 0.3 }
-  ];
+  ], []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -42,7 +42,7 @@ const LissajousLab = () => {
       ctx.stroke();
 
       // Draw Individual Component Waves
-      waves.forEach((wave, index) => {
+      waves.forEach((wave) => {
         ctx.beginPath();
         ctx.strokeStyle = wave.color;
         ctx.globalAlpha = wave.opacity;
@@ -60,7 +60,7 @@ const LissajousLab = () => {
 
     render();
     return () => cancelAnimationFrame(animationFrameId);
-  }, [baseFreq]);
+  }, [baseFreq, waves]);
 
   return (
     <div className="flex flex-col items-center bg-black p-4 rounded-lg">

@@ -1,15 +1,15 @@
 import React, { useRef, useEffect } from 'react';
 import './FactorialSpiral.css';
 
+const factorial = (n: number): number => {
+  if (n === 0 || n === 1) {
+    return 1;
+  }
+  return n * factorial(n - 1);
+};
+
 const FactorialSpiral: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  const factorial = (n: number): number => {
-    if (n === 0 || n === 1) {
-      return 1;
-    }
-    return n * factorial(n - 1);
-  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -21,7 +21,7 @@ const FactorialSpiral: React.FC = () => {
         const centerX = width / 2;
         const centerY = height / 2;
         let angle = 0;
-        let scale = 0.1;
+        const scale = 0.1;
 
         ctx.clearRect(0, 0, width, height);
         ctx.strokeStyle = '#00ff00';
