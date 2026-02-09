@@ -5,6 +5,7 @@ import LightShow from './pages/LightShow';
 import AiLightShow from './pages/AiLightShow';
 import FactorialSpiral from './pages/FactorialSpiral';
 import PolygonGenerator from './pages/PolygonGenerator';
+import LissajousLab from './pages/LissajousLab';
 import './App.css';
 
 function App() {
@@ -30,6 +31,9 @@ function App() {
           <li>
             <Link to="/polygon-generator">Polygon Generator</Link>
           </li>
+          <li>
+            <Link to="/lissajous-lab">Lissajous Lab</Link>
+          </li>
         </ul>
       </nav>
       <div className="content">
@@ -40,6 +44,7 @@ function App() {
           <Route path="/ai-lightshow" element={<AiLightShow />} />
           <Route path="/factorial-spiral" element={<FactorialSpiral />} />
           <Route path="/polygon-generator" element={<PolygonGenerator />} />
+          <Route path="/lissajous-lab" element={<LissajousLab />} />
         </Routes>
       </div>
     </BrowserRouter>
