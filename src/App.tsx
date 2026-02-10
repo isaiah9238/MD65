@@ -7,6 +7,7 @@ import FactorialSpiral from './pages/FactorialSpiral';
 import PolygonGenerator from './pages/PolygonGenerator';
 import LissajousLab from './pages/LissajousLab';
 import UniversalWaveLab from './pages/UniversalWaveLab';
+import ThreeDeeCube from './pages/ThreeDeeCube';
 import './App.css';
 
 function App() {
@@ -38,6 +39,9 @@ function App() {
           <li>
             <Link to="/universal-wave-lab">Universal Wave Lab</Link>
           </li>
+          <li>
+            <Link to="/three-dee-cube">3D Cube</Link>
+          </li>
         </ul>
       </nav>
       <div className="content">
@@ -50,6 +54,7 @@ function App() {
           <Route path="/polygon-generator" element={<PolygonGenerator />} />
           <Route path="/lissajous-lab" element={<LissajousLab />} />
           <Route path="/universal-wave-lab" element={<UniversalWaveLab />} />
+          <Route path="/three-dee-cube" element={<ThreeDeeCube />} />
         </Routes>
       </div>
     </BrowserRouter>
