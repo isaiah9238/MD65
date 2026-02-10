@@ -8,6 +8,7 @@ import PolygonGenerator from './pages/PolygonGenerator';
 import LissajousLab from './pages/LissajousLab';
 import UniversalWaveLab from './pages/UniversalWaveLab';
 import ThreeDeeCube from './pages/ThreeDeeCube';
+import ThreeDeeSphere from './pages/ThreeDeeSphere';
 import './App.css';
 
 function App() {
@@ -42,6 +43,9 @@ function App() {
           <li>
             <Link to="/three-dee-cube">3D Cube</Link>
           </li>
+          <li>
+            <Link to="/three-dee-sphere">3D Sphere</Link>
+          </li>
         </ul>
       </nav>
       <div className="content">
@@ -55,6 +59,7 @@ function App() {
           <Route path="/lissajous-lab" element={<LissajousLab />} />
           <Route path="/universal-wave-lab" element={<UniversalWaveLab />} />
           <Route path="/three-dee-cube" element={<ThreeDeeCube />} />
+          <Route path="/three-dee-sphere" element={<ThreeDeeSphere />} />
         </Routes>
       </div>
     </BrowserRouter>
