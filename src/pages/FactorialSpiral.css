@@ -20,3 +20,17 @@
     border: 1px solid #00ff00;
     box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
   }
+
+.record-button {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  background-color: #00ff00;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}

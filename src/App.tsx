@@ -10,6 +10,7 @@ import UniversalWaveLab from './pages/UniversalWaveLab';
 import ThreeDeeCube from './pages/ThreeDeeCube';
 import ThreeDeeSphere from './pages/ThreeDeeSphere';
 import ThreeDeeTorus from './pages/ThreeDeeTorus';
+import MobiusStrip from './pages/MobiusStrip';
 import './App.css';
 
 function App() {
@@ -50,6 +51,9 @@ function App() {
           <li>
             <Link to="/three-dee-torus">3D Torus</Link>
           </li>
+          <li>
+            <Link to="/mobius-strip">Mobius Strip</Link>
+          </li>
         </ul>
       </nav>
       <div className="content">
@@ -65,6 +69,7 @@ function App() {
           <Route path="/three-dee-cube" element={<ThreeDeeCube />} />
           <Route path="/three-dee-sphere" element={<ThreeDeeSphere />} />
           <Route path="/three-dee-torus" element={<ThreeDeeTorus />} />
+          <Route path="/mobius-strip" element={<MobiusStrip />} />
         </Routes>
       </div>
     </BrowserRouter>

@@ -1,9 +1,13 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import './ThreeDeeTorus.css';
 
 const ThreeDeeTorus: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const [isRecording, setIsRecording] = useState(false);
 
   useEffect(() => {
     if (!mountRef.current) return;
@@ -13,29 +17,30 @@ const ThreeDeeTorus: React.FC = () => {
     // Scene, Camera, Renderer
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, currentMount.clientWidth / currentMount.clientHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
+    canvasRef.current = renderer.domElement;
     currentMount.appendChild(renderer.domElement);
 
     // Torus Geometry
     const geometry = new THREE.TorusGeometry(10, 3, 16, 100);
-    const material = new THREE.MeshStandardMaterial({ color: 0xff6347, wireframe: true });
+    const material = new THREE.MeshStandardMaterial({ color: 0x0000ff, wireframe: true });
     const torus = new THREE.Mesh(geometry, material);
     scene.add(torus);
 
     // Lighting
     const pointLight = new THREE.PointLight(0xffffff);
-    pointLight.position.set(5, 5, 5);
+    pointLight.position.set(25, 25, 25);
     const ambientLight = new THREE.AmbientLight(0xffffff);
     scene.add(pointLight, ambientLight);
 
-    camera.position.z = 30;
+    camera.position.z = 20;
 
     // Animation Loop
     const animate = () => {
       requestAnimationFrame(animate);
       torus.rotation.x += 0.01;
-      torus.rotation.y += 0.005;
+      torus.rotation.y += 0.01;
       renderer.render(scene, camera);
     };
 
@@ -51,7 +56,6 @@ const ThreeDeeTorus: React.FC = () => {
     };
 
     window.addEventListener('resize', handleResize);
-    // Initial resize call to set dimensions correctly
     handleResize();
 
     return () => {
@@ -62,7 +66,41 @@ const ThreeDeeTorus: React.FC = () => {
     };
   }, []);
 
-  return <div className="three-dee-torus-container" ref={mountRef} />;
+  const handleRecord = () => {
+    if (isRecording) {
+      mediaRecorderRef.current?.stop();
+      setIsRecording(false);
+    } else {
+      const stream = canvasRef.current?.captureStream(60);
+      mediaRecorderRef.current = new MediaRecorder(stream!, {
+        mimeType: 'video/webm;codecs=vp9'
+      });
+
+      chunksRef.current = [];
+      mediaRecorderRef.current.ondataavailable = (e) => chunksRef.current.push(e.data);
+
+      mediaRecorderRef.current.onstop = () => {
+        const blob = new Blob(chunksRef.current, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `ThreeDeeTorus_${Date.now()}.webm`;
+        link.click();
+      };
+
+      mediaRecorderRef.current.start();
+      setIsRecording(true);
+    }
+  };
+
+  return (
+    <div>
+      <div className="three-dee-torus-container" ref={mountRef} />
+      <button onClick={handleRecord} className="record-button">
+        {isRecording ? 'Stop Recording' : 'Start Recording'}
+      </button>
+    </div>
+  );
 };
 
 export default ThreeDeeTorus;

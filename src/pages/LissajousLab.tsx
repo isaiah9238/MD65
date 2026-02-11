@@ -3,6 +3,9 @@ import React, { useEffect, useRef, useState, useMemo } from 'react';
 const LissajousLab = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [baseFreq, setBaseFreq] = useState(0.05);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const [isRecording, setIsRecording] = useState(false);
 
   // Define the "Taught" Frequencies
   const waves = useMemo(() => [
@@ -62,6 +65,33 @@ const LissajousLab = () => {
     return () => cancelAnimationFrame(animationFrameId);
   }, [baseFreq, waves]);
 
+  const handleRecord = () => {
+    if (isRecording) {
+      mediaRecorderRef.current?.stop();
+      setIsRecording(false);
+    } else {
+      const stream = canvasRef.current?.captureStream(30); // 30 fps
+      mediaRecorderRef.current = new MediaRecorder(stream!, {
+        mimeType: 'video/webm;codecs=vp9'
+      });
+
+      chunksRef.current = [];
+      mediaRecorderRef.current.ondataavailable = (e) => chunksRef.current.push(e.data);
+
+      mediaRecorderRef.current.onstop = () => {
+        const blob = new Blob(chunksRef.current, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `LissajousLab_${Date.now()}.webm`;
+        link.click();
+      };
+
+      mediaRecorderRef.current.start();
+      setIsRecording(true);
+    }
+  };
+
   return (
     <div className="flex flex-col items-center bg-black p-4 rounded-lg">
       <canvas 
@@ -81,6 +111,9 @@ const LissajousLab = () => {
           onChange={(e) => setBaseFreq(parseFloat(e.target.value))}
         />
       </div>
+      <button onClick={handleRecord} className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mt-4">
+        {isRecording ? 'Stop Recording' : 'Start Recording'}
+      </button>
     </div>
   );
 };

@@ -1,19 +1,26 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import './ThreeDeeCube.css';
 
 const ThreeDeeCube: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const [isRecording, setIsRecording] = useState(false);
 
   useEffect(() => {
     if (!mountRef.current) return;
 
+    const currentMount = mountRef.current;
+
     // Scene, Camera, Renderer
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, mountRef.current.clientWidth / mountRef.current.clientHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(mountRef.current.clientWidth, mountRef.current.clientHeight);
-    mountRef.current.appendChild(renderer.domElement);
+    const camera = new THREE.PerspectiveCamera(75, currentMount.clientWidth / currentMount.clientHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
+    canvasRef.current = renderer.domElement;
+    currentMount.appendChild(renderer.domElement);
 
     // Cube Geometry
     const geometry = new THREE.BoxGeometry(10, 10, 10);
@@ -23,7 +30,7 @@ const ThreeDeeCube: React.FC = () => {
 
     // Lighting
     const pointLight = new THREE.PointLight(0xffffff);
-    pointLight.position.set(5, 5, 5);
+    pointLight.position.set(25, 25, 25);
     const ambientLight = new THREE.AmbientLight(0xffffff);
     scene.add(pointLight, ambientLight);
 
@@ -41,26 +48,59 @@ const ThreeDeeCube: React.FC = () => {
 
     // Handle Resize
     const handleResize = () => {
-        if (mountRef.current) {
-            const width = mountRef.current.clientWidth;
-            const height = mountRef.current.clientHeight;
-            renderer.setSize(width, height);
-            camera.aspect = width / height;
-            camera.updateProjectionMatrix();
-        }
+        const width = currentMount.clientWidth;
+        const height = currentMount.clientHeight;
+        renderer.setSize(width, height);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
     };
 
     window.addEventListener('resize', handleResize);
+    handleResize();
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      if (mountRef.current) {
-        mountRef.current.removeChild(renderer.domElement);
+      if (currentMount) {
+        currentMount.removeChild(renderer.domElement);
       }
     };
   }, []);
 
-  return <div className="three-dee-cube-container" ref={mountRef} />;
+  const handleRecord = () => {
+    if (isRecording) {
+      mediaRecorderRef.current?.stop();
+      setIsRecording(false);
+    } else {
+      const stream = canvasRef.current?.captureStream(60);
+      mediaRecorderRef.current = new MediaRecorder(stream!, {
+        mimeType: 'video/webm;codecs=vp9'
+      });
+
+      chunksRef.current = [];
+      mediaRecorderRef.current.ondataavailable = (e) => chunksRef.current.push(e.data);
+
+      mediaRecorderRef.current.onstop = () => {
+        const blob = new Blob(chunksRef.current, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `ThreeDeeCube_${Date.now()}.webm`;
+        link.click();
+      };
+
+      mediaRecorderRef.current.start();
+      setIsRecording(true);
+    }
+  };
+
+  return (
+    <div>
+      <div className="three-dee-cube-container" ref={mountRef} />
+      <button onClick={handleRecord} className="record-button">
+        {isRecording ? 'Stop Recording' : 'Start Recording'}
+      </button>
+    </div>
+  );
 };
 
 export default ThreeDeeCube;
