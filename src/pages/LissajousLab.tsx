@@ -105,7 +105,7 @@ const LissajousLab = () => {
 
     render();
     return () => cancelAnimationFrame(animationFrameId);
-  }, [baseFreq, waves]);
+  }, [baseFreq, waves, activeWaves]);
 
   const handleRecord = () => {
     if (isRecording) {
