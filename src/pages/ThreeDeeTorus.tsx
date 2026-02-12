@@ -23,8 +23,44 @@ const ThreeDeeTorus: React.FC = () => {
     currentMount.appendChild(renderer.domElement);
 
     // Torus Geometry
+    // 1. Define Geometry FIRST
     const geometry = new THREE.TorusGeometry(10, 3, 16, 100);
-    const material = new THREE.MeshStandardMaterial({ color: 0x0000ff, wireframe: true });
+
+    // 2. Define Colors
+    const frontColor = new THREE.Color(0x00008b); // Dark Blue
+    const backColor = new THREE.Color(0x00ffff);  // Cyan
+
+    // 3. Define Shader Material
+    const material = new THREE.ShaderMaterial({
+      uniforms: {
+        colorNear: { value: frontColor },
+        colorFar: { value: backColor },
+        nearDepth: { value: 5.0 },
+        farDepth: { value: 25.0 }
+      },
+      vertexShader: `
+        varying float vDepth;
+        void main() {
+          vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
+          vDepth = -viewPosition.z; 
+          gl_Position = projectionMatrix * viewPosition;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 colorNear;
+        uniform vec3 colorFar;
+        uniform float nearDepth;
+        uniform float farDepth;
+        varying float vDepth;
+        void main() {
+          float factor = smoothstep(nearDepth, farDepth, vDepth);
+          gl_FragColor = vec4(mix(colorNear, colorFar, factor), 1.0);
+        }
+      `,
+      wireframe: true
+    });
+
+    // 4. Create Mesh using the variables defined above
     const torus = new THREE.Mesh(geometry, material);
     scene.add(torus);
 
