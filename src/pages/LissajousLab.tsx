@@ -6,6 +6,13 @@ const LissajousLab = () => {
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const [isRecording, setIsRecording] = useState(false);
+  const [activeWaves, setActiveWaves] = useState<string[]>(['Fundamental', 'Harmony (5th)', 'Octave', 'Dissonance']);
+
+  const toggleWave = (id: string) => {
+    setActiveWaves(prev => 
+      prev.includes(id) ? prev.filter(w => w !== id) : [...prev, id]
+    );
+  };
 
   // Define the "Taught" Frequencies
   const waves = useMemo(() => [
@@ -64,10 +71,13 @@ const LissajousLab = () => {
       
       ctx.beginPath();
       for (let i = 0; i < canvas.width; i++) {
-        let totalY = 0;
+       // Inside the for-loop for the White Wave
+      let totalY = 0;
         waves.forEach(wave => {
-            totalY += Math.sin(i * baseFreq * wave.freqRatio + time * 0.05) * 40;
-        });
+        if (activeWaves.includes(wave.id)) { // ONLY add if not muted!
+          totalY += Math.sin(i * baseFreq * wave.freqRatio + time * 0.05) * 40;
+        }
+      });
         const y = (canvas.height / 2) + totalY;
         if (i === 0) ctx.moveTo(i, y);
         else ctx.lineTo(i, y);
@@ -140,21 +150,23 @@ const LissajousLab = () => {
       {/* Control Container with Gap */}
       <div className="flex flex-col items-center gap-8 mt-10 w-full max-w-md">
         
-        {/* Speed/Freq Slider */}
-        <div className="flex flex-col items-center w-full gap-3">
-          <label className="text-green-400 text-lg font-bold tracking-wider">
-            Resonance Control: {baseFreq.toFixed(2)}
-          </label>
-          <input 
-            type="range" 
-            min="0.01" 
-            max="0.2" 
-            step="0.005" 
-            value={baseFreq} 
-            onChange={(e) => setBaseFreq(parseFloat(e.target.value))}
-            className="w-full h-2 bg-green-900 rounded-lg appearance-none cursor-pointer accent-green-400 shadow-[0_0_10px_#0f0]"
-          />
-        </div>
+      {/* Speed/Freq Slider */}
+      <div className="flex flex-wrap gap-4 mb-6">
+        {waves.map(wave => (
+        <button
+          key={wave.id}
+          onClick={() => toggleWave(wave.id)}
+          style={{ 
+            borderColor: wave.color,
+            boxShadow: activeWaves.includes(wave.id) ? `0 0 10px ${wave.color}` : 'none',
+            opacity: activeWaves.includes(wave.id) ? 1 : 0.4
+          }}
+          className="px-3 py-1 border-2 rounded text-xs font-bold uppercase transition-all"
+        >
+          {wave.id}
+        </button>
+      ))}
+    </div>
 
         {/* Record Button */}
         <button 
