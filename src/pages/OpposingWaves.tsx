@@ -23,7 +23,9 @@ const OpposingWaves: React.FC = () => {
     }
     const time = (Date.now() - startTime.current) / 1000;
 
-    ctx.fillStyle = 'black';
+    // This creates the "Trail" effect
+    // 0.2 opacity means 80% of the previous frame stays visible for a split second
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.2)'; 
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
     ctx.strokeStyle = 'rgba(0, 255, 0, 0.2)';
@@ -106,26 +108,23 @@ const OpposingWaves: React.FC = () => {
     }
     ctx.stroke();
 
-    // ... after your existing Cyan wave code ...
+    
     ctx.stroke();
-
-    // NEW: The Resultant Wave (White)
     // This represents the "Superposition" of all waves combined
     ctx.strokeStyle = 'white';
-    ctx.lineWidth = 3; // Thicker so it stands out
+    ctx.lineWidth = 4; // Thicker so it stands out
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = 'white';
     ctx.beginPath();
     for (let x = 0; x < CANVAS_WIDTH; x++) {
       const xOffset = x - CANVAS_WIDTH / 2;
-      
       // We calculate the Y for each wave at this specific X point
       const s1 = Math.sin(xOffset * frequency + time * speed);
       const s2 = Math.sin(xOffset * frequency - time * speed);
       const c1 = Math.cos(xOffset * frequency + time * speed);
       const c2 = Math.cos(xOffset * frequency - time * speed);
-      
       // Sum them up
       const totalY = s1 + s2 + c1 + c2;
-      
       // Map it to the screen coordinates
       const y = CANVAS_HEIGHT / 2 - totalY * amplitude;
 
@@ -136,6 +135,7 @@ const OpposingWaves: React.FC = () => {
       }
     }
     ctx.stroke();
+    ctx.shadowBlur = 0;
 
     animationFrameId.current = requestAnimationFrame(draw);
   }, []); // Added [draw] here to keep the dependency consistent
