@@ -27,8 +27,9 @@ const ThreeDeeTorus: React.FC = () => {
     const geometry = new THREE.TorusGeometry(10, 3, 16, 100);
 
     // 2. Define Colors
-    const frontColor = new THREE.Color(0x00008b); // Dark Blue
-    const backColor = new THREE.Color(0x00ffff);  // Cyan
+    // Replace the old blue colors with your new theme
+    const frontColor = new THREE.Color(0x32CD32); // Lime Green
+    const backColor = new THREE.Color(0x8B8000);  // Dark Yellow / Gold
 
     // 3. Define Shader Material
     const material = new THREE.ShaderMaterial({
