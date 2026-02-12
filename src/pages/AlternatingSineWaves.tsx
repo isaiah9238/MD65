@@ -59,6 +59,7 @@ const AlternatingSineWaves: React.FC = () => {
     const amplitude = 100;
     const speed = 1;
 
+    ctx.strokeStyle = '#0f0';
     ctx.beginPath();
     for (let x = 0; x < CANVAS_WIDTH; x++) {
       const y = CANVAS_HEIGHT / 2 - Math.sin((x - CANVAS_WIDTH / 2) * frequency + time * speed) * amplitude;
@@ -73,6 +74,18 @@ const AlternatingSineWaves: React.FC = () => {
     ctx.beginPath();
     for (let x = 0; x < CANVAS_WIDTH; x++) {
       const y = CANVAS_HEIGHT / 2 - Math.sin((x - CANVAS_WIDTH / 2) * frequency - time * speed) * amplitude;
+      if (x === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = 'magenta';
+    ctx.beginPath();
+    for (let x = 0; x < CANVAS_WIDTH; x++) {
+      const y = CANVAS_HEIGHT / 2 - Math.cos((x - CANVAS_WIDTH / 2) * frequency + time * speed) * amplitude;
       if (x === 0) {
         ctx.moveTo(x, y);
       } else {

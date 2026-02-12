@@ -26,7 +26,7 @@ This project is a React-based web application that showcases various interactive
 
 ### Mathematical Visualizations
 
-*   **Alternating Sine Waves:** A visualization of two sine waves moving in opposite directions. Includes a feature to record the animation and download it as a video.
+*   **Alternating Sine Waves:** A visualization of two sine waves and a cosine wave moving in opposite directions. Includes a feature to record the animation and download it as a video.
 *   **Factorial Spiral:** An interactive visualization of a factorial spiral.
 *   **Polygon Generator:** An interactive tool for generating regular polygons.
 *   **Lissajous Lab:** An interactive laboratory for exploring Lissajous curves.
