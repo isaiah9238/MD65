@@ -119,19 +119,22 @@ const AlternatingSineWaves: React.FC = () => {
       mediaRecorder.current?.stop();
       setIsRecording(false);
     } else {
-      const stream = canvas.captureStream();
+      const stream = canvas.captureStream(30);
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
       mediaRecorder.current = recorder;
       const chunks: Blob[] = [];
 
       recorder.ondataavailable = (e) => {
-        chunks.push(e.data);
+        if (e.data.size > 0) {
+          chunks.push(e.data);
+        }
       };
 
       recorder.onstop = () => {
         const blob = new Blob(chunks, { type: 'video/webm' });
         const url = URL.createObjectURL(blob);
         setVideoUrl(url);
+        stream.getTracks().forEach(track => track.stop());
       };
 
       recorder.start();
