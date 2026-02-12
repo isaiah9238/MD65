@@ -19,24 +19,47 @@ const LissajousLab = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    if (!ctx) return; // Immediate exit if context fails
+
     let animationFrameId: number;
     let time = 0;
 
     const render = () => {
-      if (!ctx) return;
-
-      // 1. MOTION TRAIL: Replace clearRect with semi-transparent black
+      // 1. Bottom Layer: Motion Trail
+      ctx.globalAlpha = 1.0;
       ctx.fillStyle = 'rgba(0, 0, 0, 0.15)'; 
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      
       time += 1;
 
-      // 2. DRAW INDIVIDUAL COMPONENT WAVES FIRST
+      // 2. DRAW THE WHITE RESULTANT WAVE (BEHIND)
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3;
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = '#ffffff';
+      
+      ctx.beginPath();
+      for (let i = 0; i < canvas.width; i++) {
+        let totalY = 0;
+        // Summing all wave math
+        waves.forEach(wave => {
+            totalY += Math.sin(i * baseFreq * wave.freqRatio + time * 0.05) * 40;
+        });
+
+        const y = (canvas.height / 2) + totalY;
+        if (i === 0) ctx.moveTo(i, y);
+        else ctx.lineTo(i, y);
+      }
+      ctx.stroke();
+      
+      // Reset glow immediately so individual waves stay sharp
+      ctx.shadowBlur = 0;
+
+      // 3. DRAW INDIVIDUAL COMPONENT WAVES (ON TOP)
       waves.forEach((wave) => {
         ctx.beginPath();
         ctx.strokeStyle = wave.color;
         ctx.globalAlpha = wave.opacity;
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 2;
         for (let i = 0; i < canvas.width; i++) {
           const y = (canvas.height / 2) + 
                     Math.sin(i * baseFreq * wave.freqRatio + time * 0.05) * 40;
@@ -46,31 +69,8 @@ const LissajousLab = () => {
         ctx.stroke();
       });
 
-      // 3. DRAW THE RESULTANT (WHITE) WAVE WITH GLOW
+      // Reset alpha for next frame
       ctx.globalAlpha = 1.0;
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 3;
-      ctx.shadowBlur = 15;
-      ctx.shadowColor = '#ffffff';
-      
-      ctx.beginPath();
-      for (let i = 0; i < canvas.width; i++) {
-        const x = i;
-        // Combine ALL waves in the array
-        let totalY = 0;
-        waves.forEach(wave => {
-            totalY += Math.sin(i * baseFreq * wave.freqRatio + time * 0.05) * 40;
-        });
-
-        const y = (canvas.height / 2) + totalY;
-        
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-      
-      // Reset glow so it doesn't bleed into next frame
-      ctx.shadowBlur = 0;
 
       animationFrameId = requestAnimationFrame(render);
     };
