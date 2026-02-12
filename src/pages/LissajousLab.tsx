@@ -24,39 +24,53 @@ const LissajousLab = () => {
 
     const render = () => {
       if (!ctx) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // 1. MOTION TRAIL: Replace clearRect with semi-transparent black
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.15)'; 
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
       time += 1;
 
-      // Draw Lissajous Interaction (Wave 1 vs Wave 2)
-      ctx.beginPath();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2;
-      
-      for (let i = 0; i < canvas.width; i++) {
-        const x = i;
-        // Frequency logic: f * ratio
-        const y = (canvas.height / 2) + 
-                  Math.sin(i * baseFreq * waves[0].freqRatio + time * 0.05) * 50 +
-                  Math.sin(i * baseFreq * waves[1].freqRatio + time * 0.05) * 50;
-        
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      // Draw Individual Component Waves
+      // 2. DRAW INDIVIDUAL COMPONENT WAVES FIRST
       waves.forEach((wave) => {
         ctx.beginPath();
         ctx.strokeStyle = wave.color;
         ctx.globalAlpha = wave.opacity;
+        ctx.lineWidth = 1;
         for (let i = 0; i < canvas.width; i++) {
           const y = (canvas.height / 2) + 
-                    Math.sin(i * baseFreq * wave.freqRatio + time * 0.05) * 30;
+                    Math.sin(i * baseFreq * wave.freqRatio + time * 0.05) * 40;
           if (i === 0) ctx.moveTo(i, y);
           else ctx.lineTo(i, y);
         }
         ctx.stroke();
       });
+
+      // 3. DRAW THE RESULTANT (WHITE) WAVE WITH GLOW
+      ctx.globalAlpha = 1.0;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3;
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = '#ffffff';
+      
+      ctx.beginPath();
+      for (let i = 0; i < canvas.width; i++) {
+        const x = i;
+        // Combine ALL waves in the array
+        let totalY = 0;
+        waves.forEach(wave => {
+            totalY += Math.sin(i * baseFreq * wave.freqRatio + time * 0.05) * 40;
+        });
+
+        const y = (canvas.height / 2) + totalY;
+        
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      
+      // Reset glow so it doesn't bleed into next frame
+      ctx.shadowBlur = 0;
 
       animationFrameId = requestAnimationFrame(render);
     };
@@ -93,29 +107,50 @@ const LissajousLab = () => {
   };
 
   return (
-    <div className="flex flex-col items-center bg-black p-4 rounded-lg">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-black p-8 font-sans">
+      <h1 className="text-4xl font-bold text-green-400 mb-6 tracking-widest uppercase" style={{ textShadow: '0 0 10px #0f0' }}>
+        Lissajous Lab
+      </h1>
+      
       <canvas 
         ref={canvasRef} 
         width={800} 
         height={400} 
-        className="border border-green-900 rounded"
+        className="border-2 border-green-500 rounded-lg shadow-[0_0_20px_rgba(0,255,0,0.5)]"
       />
-      <div className="mt-4 text-white">
-        <label className="mr-2">Base Frequency Adjustment:</label>
-        <input 
-          type="range" 
-          min="0.01" 
-          max="0.2" 
-          step="0.01" 
-          value={baseFreq} 
-          onChange={(e) => setBaseFreq(parseFloat(e.target.value))}
-        />
+
+      {/* Control Container with Gap */}
+      <div className="flex flex-col items-center gap-8 mt-10 w-full max-w-md">
+        
+        {/* Speed/Freq Slider */}
+        <div className="flex flex-col items-center w-full gap-3">
+          <label className="text-green-400 text-lg font-bold tracking-wider">
+            Resonance Control: {baseFreq.toFixed(2)}
+          </label>
+          <input 
+            type="range" 
+            min="0.01" 
+            max="0.2" 
+            step="0.005" 
+            value={baseFreq} 
+            onChange={(e) => setBaseFreq(parseFloat(e.target.value))}
+            className="w-full h-2 bg-green-900 rounded-lg appearance-none cursor-pointer accent-green-400 shadow-[0_0_10px_#0f0]"
+          />
+        </div>
+
+        {/* Record Button */}
+        <button 
+          onClick={handleRecord} 
+          className={`px-8 py-3 rounded-md font-bold text-lg uppercase transition-all duration-300 ${
+            isRecording 
+            ? 'bg-red-600 text-white animate-pulse' 
+            : 'bg-green-500 text-black hover:bg-white hover:shadow-[0_0_20px_#fff]'
+          }`}
+        >
+          {isRecording ? 'Stop Recording' : 'Start Recording'}
+        </button>
       </div>
-      <button onClick={handleRecord} className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mt-4">
-        {isRecording ? 'Stop Recording' : 'Start Recording'}
-      </button>
     </div>
   );
-};
-
+}
 export default LissajousLab;
