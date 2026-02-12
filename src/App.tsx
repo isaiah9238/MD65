@@ -3,7 +3,7 @@ import Home from './pages/Home';
 import MuiShowcase from './pages/MuiShowcase';
 import LightShow from './pages/LightShow';
 import AiLightShow from './pages/AiLightShow';
-import AlternatingSineWaves from './pages/AlternatingSineWaves';
+import OpposingWaves from './pages/OpposingWaves';
 import FactorialSpiral from './pages/FactorialSpiral';
 import PolygonGenerator from './pages/PolygonGenerator';
 import LissajousLab from './pages/LissajousLab';
@@ -33,7 +33,7 @@ function App() {
             <Link to="/ai-lightshow">AI Light Show</Link>
           </li>
           <li>
-            <Link to="/alternating-sine-waves">Alternating Sine Waves</Link>
+            <Link to="/opposing-waves">Opposing Waves</Link>
           </li>
           <li>
             <Link to="/factorial-spiral">Factorial Spiral</Link>
@@ -70,7 +70,7 @@ function App() {
           <Route path="/mui" element={<MuiShowcase />} />
           <Route path="/lightshow" element={<LightShow />} />
           <Route path="/ai-lightshow" element={<AiLightShow />} />
-          <Route path="/alternating-sine-waves" element={<AlternatingSineWaves />} />
+          <Route path="/opposing-waves" element={<OpposingWaves />} />
           <Route path="/factorial-spiral" element={<FactorialSpiral />} />
           <Route path="/polygon-generator" element={<PolygonGenerator />} />
           <Route path="/lissajous-lab" element={<LissajousLab />} />

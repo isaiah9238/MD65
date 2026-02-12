@@ -1,10 +1,10 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import './AlternatingSineWaves.css';
+import './OpposingWaves.css';
 
 const CANVAS_WIDTH = 1000;
 const CANVAS_HEIGHT = 1000;
 
-const AlternatingSineWaves: React.FC = () => {
+const OpposingWaves: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationFrameId = useRef<number | null>(null);
   const startTime = useRef<number | null>(null);
@@ -94,6 +94,18 @@ const AlternatingSineWaves: React.FC = () => {
     }
     ctx.stroke();
 
+    ctx.strokeStyle = 'cyan';
+    ctx.beginPath();
+    for (let x = 0; x < CANVAS_WIDTH; x++) {
+      const y = CANVAS_HEIGHT / 2 - Math.cos((x - CANVAS_WIDTH / 2) * frequency - time * speed) * amplitude;
+      if (x === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+    }
+    ctx.stroke();
+
     animationFrameId.current = requestAnimationFrame(draw);
   }, []);
 
@@ -119,7 +131,7 @@ const AlternatingSineWaves: React.FC = () => {
       mediaRecorder.current?.stop();
       setIsRecording(false);
     } else {
-      const stream = canvas.captureStream(30);
+      const stream = canvas.captureStream(30); // 30 fps
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
       mediaRecorder.current = recorder;
       const chunks: Blob[] = [];
@@ -143,9 +155,9 @@ const AlternatingSineWaves: React.FC = () => {
   };
 
   return (
-    <div className="alternating-sine-waves-page">
-        <div className="alternating-sine-waves-container">
-            <h1 className="title-green-glow">Alternating Sine Waves</h1>
+    <div className="opposing-waves-page">
+        <div className="opposing-waves-container">
+            <h1 className="title-green-glow">Opposing Waves</h1>
             <canvas ref={canvasRef} />
             <div className="controls">
                 <button className="record-button" onClick={handleRecord}>
@@ -155,7 +167,7 @@ const AlternatingSineWaves: React.FC = () => {
             {videoUrl && (
                 <div className="video-container">
                     <video src={videoUrl} controls />
-                    <a href={videoUrl} download="alternating-sine-waves.webm">
+                    <a href={videoUrl} download="opposing-waves.webm">
                         Download Video
                     </a>
                 </div>
@@ -165,4 +177,4 @@ const AlternatingSineWaves: React.FC = () => {
   );
 };
 
-export default AlternatingSineWaves;
+export default OpposingWaves;
