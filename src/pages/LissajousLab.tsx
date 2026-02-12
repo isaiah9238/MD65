@@ -66,7 +66,7 @@ const LissajousLab = () => {
       // 3. The Resultant (WHITE) Wave with Glow
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 3;
-      ctx.shadowBlur = 15;
+      ctx.shadowBlur = 8;
       ctx.shadowColor = '#ffffff';
       
       ctx.beginPath();
@@ -155,17 +155,18 @@ const LissajousLab = () => {
       <div className="flex flex-wrap gap-4 mb-6">
         {waves.map(wave => (
         <button
-          key={wave.id}
-          onClick={() => toggleWave(wave.id)}
-          style={{ 
-            borderColor: wave.color,
-            boxShadow: activeWaves.includes(wave.id) ? `0 0 10px ${wave.color}` : 'none',
-            opacity: activeWaves.includes(wave.id) ? 1 : 0.4
-          }}
-          className="px-3 py-1 border-2 rounded text-xs font-bold uppercase transition-all"
-        >
-          {wave.id}
-        </button>
+        key={wave.id}
+        onClick={() => toggleWave(wave.id)}
+        style={{ 
+          borderColor: activeWaves.includes(wave.id) ? wave.color : '#333', // Dark border when off
+          boxShadow: activeWaves.includes(wave.id) ? `0 0 10px ${wave.color}` : 'none',
+          opacity: activeWaves.includes(wave.id) ? 1 : 0.15, // Dropped to 0.15 for better contrast
+          backgroundColor: activeWaves.includes(wave.id) ? 'transparent' : 'black'
+        }}
+        className="px-3 py-1 border-2 rounded text-xs font-bold uppercase transition-all"
+      >
+        {wave.id}
+      </button>
       ))}
     </div>
     
