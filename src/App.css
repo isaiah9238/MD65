@@ -7,7 +7,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background-color: #282c34;
   color: white;
-  overflow: hidden; /* Prevent body from scrolling */
 }
 
 #root {
@@ -49,7 +48,7 @@ nav a:hover {
 
 .content {
   flex-grow: 1; /* Take up all remaining space */
-  /* The overflow is handled by the 3D component containers now */
+  overflow: auto; /* Allow content to scroll */
   height: 100%; 
   width: 100%;
 }
