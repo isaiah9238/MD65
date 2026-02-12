@@ -167,6 +167,22 @@ const LissajousLab = () => {
         </button>
       ))}
     </div>
+    
+    {/* Resonance Control Slider - This "Reads" the baseFreq state */}
+    <div className="flex flex-col items-center w-full gap-3">
+      <label className="text-green-400 text-lg font-bold tracking-wider">
+        Resonance: {baseFreq.toFixed(3)}
+      </label>
+      <input 
+        type="range" 
+        min="0.01" 
+        max="0.2" 
+        step="0.001" 
+        value={baseFreq} 
+        onChange={(e) => setBaseFreq(parseFloat(e.target.value))}
+        className="w-full h-2 bg-green-900 rounded-lg appearance-none cursor-pointer accent-green-400 shadow-[0_0_10px_#0f0]"
+      />
+      </div>
 
         {/* Record Button */}
         <button 
