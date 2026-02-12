@@ -5,7 +5,7 @@
   flex-direction: column;
   min-height: 100vh;
   background-color: #000;
-  padding-top: 2rem; /* Add some padding at the top */
+  padding-top: 1rem; /* Add some padding at the top */
   overflow: auto; /* Enable scrolling */
 }
 
@@ -13,7 +13,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 2rem;
+  padding: 1rem;
   width: 100%;
 }
 

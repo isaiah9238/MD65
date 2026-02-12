@@ -2,7 +2,7 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import './OpposingWaves.css';
 
 const CANVAS_WIDTH = 1000;
-const CANVAS_HEIGHT = 1000;
+const CANVAS_HEIGHT = 600;
 
 const OpposingWaves: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -60,7 +60,6 @@ const OpposingWaves: React.FC = () => {
 
     const frequency = 0.01;
     const amplitude = 100;
-    const speed = 1;
 
     ctx.strokeStyle = '#fff01f';
     ctx.beginPath();
