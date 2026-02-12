@@ -87,6 +87,7 @@ const LissajousLab = () => {
 
       // 4. Individual Component Waves (Top Layer)
       waves.forEach((wave) => {
+        if (!activeWaves.includes(wave.id)) return;
         ctx.beginPath();
         ctx.strokeStyle = wave.color;
         ctx.globalAlpha = wave.opacity;
