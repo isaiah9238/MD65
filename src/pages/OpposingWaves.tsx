@@ -11,6 +11,7 @@ const OpposingWaves: React.FC = () => {
   const mediaRecorder = useRef<MediaRecorder | null>(null);
   const [isRecording, setIsRecording] = useState(false);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  const [speed, setSpeed] = useState(1);
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -138,7 +139,7 @@ const OpposingWaves: React.FC = () => {
     ctx.shadowBlur = 0;
 
     animationFrameId.current = requestAnimationFrame(draw);
-  }, []); // Added [draw] here to keep the dependency consistent
+  }, [speed]); // Added [draw] here to keep the dependency consistent
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -191,10 +192,22 @@ const OpposingWaves: React.FC = () => {
             <h1 className="title-green-glow">Opposing Waves</h1>
             <canvas ref={canvasRef} />
             <div className="controls">
-                <button className="record-button" onClick={handleRecord}>
-                {isRecording ? 'Stop Recording' : 'Record'}
-                </button>
-            </div>
+  <button className="record-button" onClick={handleRecord}>
+    {isRecording ? 'Stop Recording' : 'Record'}
+  </button>
+  
+  <div className="speed-control">
+    <label>Wave Speed: {speed.toFixed(1)}x</label>
+      <input 
+        type="range" 
+        min="0.1" 
+        max="5" 
+        step="0.1" 
+        value={speed} 
+        onChange={(e) => setSpeed(parseFloat(e.target.value))} 
+      />
+    </div>
+  </div>
             {videoUrl && (
                 <div className="video-container">
                     <video src={videoUrl} controls />
