@@ -1,117 +1,178 @@
-import React, { useRef, useEffect } from 'react';
+
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import './LightShow.css';
 
-const CANVAS_WIDTH = 1000;
-const CANVAS_HEIGHT = 1000;
+const GRID_SIZE = 10;
+const LIGHT_SIZE = 30;
+const GAP_SIZE = 5;
 
 const LightShow: React.FC = () => {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [lights, setLights] = useState<boolean[][]>(() =>
+    Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(false))
+  );
+  const [animation, setAnimation] = useState<string>('random');
   const animationFrameId = useRef<number | null>(null);
-  const startTime = useRef<number | null>(null);
+  const lastUpdateTime = useRef<number>(0);
+  const animationSpeed = useRef<number>(100); // ms between updates
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const draw = () => {
-        if (startTime.current === null) {
-            startTime.current = Date.now();
-        }
-
-        const time = (Date.now() - startTime.current) / 1000;
-
-        ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-
-        ctx.fillStyle = 'black';
-        ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-
-        // Draw grid lines
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-        ctx.lineWidth = 1;
-        const gridSize = 50;
-        for (let x = 0; x < CANVAS_WIDTH; x += gridSize) {
-            ctx.beginPath();
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x, CANVAS_HEIGHT);
-            ctx.stroke();
-        }
-        for (let y = 0; y < CANVAS_HEIGHT; y += gridSize) {
-            ctx.beginPath();
-            ctx.moveTo(0, y);
-            ctx.lineTo(CANVAS_WIDTH, y);
-            ctx.stroke();
-        }
-
-        ctx.strokeStyle = 'white';
-        ctx.lineWidth = 2;
-
-        // Draw vertical line
-        ctx.beginPath();
-        ctx.moveTo(CANVAS_WIDTH / 2, 0);
-        ctx.lineTo(CANVAS_WIDTH / 2, CANVAS_HEIGHT);
-        ctx.stroke();
-
-        // Draw horizontal line
-        ctx.beginPath();
-        ctx.moveTo(0, CANVAS_HEIGHT / 2);
-        ctx.lineTo(CANVAS_WIDTH, CANVAS_HEIGHT / 2);
-        ctx.stroke();
-
-        ctx.beginPath();
-
-        const frequency = 0.01;
-        const amplitude = 100;
-        const speed = 1;
-
-        for (let x = 0; x < CANVAS_WIDTH; x++) {
-          const y = CANVAS_HEIGHT / 2 + Math.sin(x * frequency + time * speed) * amplitude;
-          if (x === 0) {
-            ctx.moveTo(x, y);
-          } else {
-            ctx.lineTo(x, y);
-          }
-        }
-        ctx.stroke();
-
-        ctx.beginPath();
-        for (let x = 0; x < CANVAS_WIDTH; x++) {
-          const y = CANVAS_HEIGHT / 2 + Math.sin(x * frequency - time * speed) * amplitude;
-          if (x === 0) {
-            ctx.moveTo(x, y);
-          } else {
-            ctx.lineTo(x, y);
-          }
-        }
-        ctx.stroke();
-
-        animationFrameId.current = requestAnimationFrame(draw);
-      }
-
-    canvas.width = CANVAS_WIDTH;
-    canvas.height = CANVAS_HEIGHT;
-
-    animationFrameId.current = requestAnimationFrame(draw);
-
-    return () => {
-      if (animationFrameId.current) {
-        cancelAnimationFrame(animationFrameId.current);
-      }
-    };
+  const clearGrid = useCallback(() => {
+    setLights(Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(false)));
   }, []);
 
+  const stopAnimation = () => {
+    if (animationFrameId.current) {
+      cancelAnimationFrame(animationFrameId.current);
+      animationFrameId.current = null;
+    }
+  };
+
+  const handleButtonClick = (newAnimation: string) => {
+    stopAnimation();
+    if (newAnimation === 'clear') {
+      setAnimation(null);
+      clearGrid();
+      return;
+    }
+    if (newAnimation === 'pause') {
+      setAnimation('pause');
+      return;
+    }
+    setAnimation(newAnimation);
+  };
+
+  const animate = useCallback((time: number) => {
+    if (time - lastUpdateTime.current > animationSpeed.current) {
+      lastUpdateTime.current = time;
+
+      setLights(prevLights => {
+        const newLights = prevLights.map(row => [...row]);
+
+        switch (animation) {
+          case 'random':
+            for (let i = 0; i < GRID_SIZE; i++) {
+              for (let j = 0; j < GRID_SIZE; j++) {
+                newLights[i][j] = Math.random() > 0.5;
+              }
+            }
+            animationSpeed.current = 200;
+            break;
+
+          case 'wave':
+            const waveTime = time / 500;
+            for (let i = 0; i < GRID_SIZE; i++) {
+              for (let j = 0; j < GRID_SIZE; j++) {
+                const val = Math.sin(j * 0.5 + waveTime) + Math.cos(i * 0.5 + waveTime);
+                newLights[i][j] = val > 1;
+              }
+            }
+             animationSpeed.current = 50;
+            break;
+
+          case 'pulse':
+            const pulseTime = time / 500;
+            const brightness = (Math.sin(pulseTime) + 1) / 2 > 0.5;
+            for (let i = 0; i < GRID_SIZE; i++) {
+              for (let j = 0; j < GRID_SIZE; j++) {
+                newLights[i][j] = brightness;
+              }
+            }
+            animationSpeed.current = 50;
+            break;
+
+          case 'rain':
+             for (let i = GRID_SIZE - 1; i > 0; i--) {
+              for (let j = 0; j < GRID_SIZE; j++) {
+                newLights[i][j] = newLights[i - 1][j];
+              }
+            }
+            for (let j = 0; j < GRID_SIZE; j++) {
+                newLights[0][j] = Math.random() > 0.8;
+            }
+            animationSpeed.current = 100;
+            break;
+
+          default:
+            break;
+        }
+        return newLights;
+      });
+    }
+
+    if (animation && animation !== 'pause') {
+      animationFrameId.current = requestAnimationFrame(animate);
+    }
+  }, [animation]);
+
+  useEffect(() => {
+    if (animation && animation !== 'pause') {
+      animationFrameId.current = requestAnimationFrame(animate);
+    } else {
+      stopAnimation();
+    }
+    return stopAnimation;
+  }, [animation, animate]);
+
   return (
-    <div className="light-show-container">
-      <h1 className="title">High-Performance Canvas Light Show</h1>
-      <p className="message">Go right</p>
-      <canvas ref={canvasRef} />
-      <div className="keyboard">
-        <button>&larr;</button>
-        <button>&uarr;</button>
-        <button>&darr;</button>
-        <button>&rarr;</button>
+    <div className="light-show-page">
+      <div className="light-show-container">
+        <h1 className="title-glow">Light Show</h1>
+        <div className="controls">
+          <button
+            className={animation === 'random' ? 'active' : ''}
+            onClick={() => handleButtonClick('random')}
+          >
+            RANDOM
+          </button>
+          <button
+            className={animation === 'wave' ? 'active' : ''}
+            onClick={() => handleButtonClick('wave')}
+          >
+            WAVE
+          </button>
+          <button
+            className={animation === 'pulse' ? 'active' : ''}
+            onClick={() => handleButtonClick('pulse')}
+          >
+            PULSE
+          </button>
+          <button
+            className={animation === 'rain' ? 'active' : ''}
+            onClick={() => handleButtonClick('rain')}
+          >
+            RAIN
+          </button>
+          <button
+            className={animation === 'pause' ? 'active' : ''}
+            onClick={() => handleButtonClick('pause')}
+          >
+            PAUSE
+          </button>
+          <button onClick={() => handleButtonClick('clear')}>CLEAR</button>
+        </div>
+        <div
+          className="grid"
+          style={{
+            gridTemplateColumns: `repeat(${GRID_SIZE}, ${LIGHT_SIZE}px)`,
+            gap: `${GAP_SIZE}px`,
+            padding: `${GAP_SIZE * 2}px`,
+            backgroundColor: '#000',
+            border: '2px solid #333',
+            borderRadius: '10px',
+          }}
+        >
+          {lights.map((row, rowIndex) =>
+            row.map((isOn, colIndex) => (
+              <div
+                key={`${rowIndex}-${colIndex}`}
+                className={`light ${isOn ? 'on' : ''}`}
+                style={{
+                  width: `${LIGHT_SIZE}px`,
+                  height: `${LIGHT_SIZE}px`,
+                }}
+              ></div>
+            ))
+          )}
+        </div>
       </div>
     </div>
   );

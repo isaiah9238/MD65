@@ -3,6 +3,7 @@ import Home from './pages/Home';
 import MuiShowcase from './pages/MuiShowcase';
 import LightShow from './pages/LightShow';
 import AiLightShow from './pages/AiLightShow';
+import AlternatingSineWaves from './pages/AlternatingSineWaves';
 import FactorialSpiral from './pages/FactorialSpiral';
 import PolygonGenerator from './pages/PolygonGenerator';
 import LissajousLab from './pages/LissajousLab';
@@ -10,6 +11,7 @@ import UniversalWaveLab from './pages/UniversalWaveLab';
 import ThreeDeeCube from './pages/ThreeDeeCube';
 import ThreeDeeSphere from './pages/ThreeDeeSphere';
 import ThreeDeeTorus from './pages/ThreeDeeTorus';
+import ThreeDeeEllipsoid from './pages/ThreeDeeEllipsoid';
 import MobiusStrip from './pages/MobiusStrip';
 import './App.css';
 
@@ -29,6 +31,9 @@ function App() {
           </li>
           <li>
             <Link to="/ai-lightshow">AI Light Show</Link>
+          </li>
+          <li>
+            <Link to="/alternating-sine-waves">Alternating Sine Waves</Link>
           </li>
           <li>
             <Link to="/factorial-spiral">Factorial Spiral</Link>
@@ -52,6 +57,9 @@ function App() {
             <Link to="/three-dee-torus">3D Torus</Link>
           </li>
           <li>
+            <Link to="/three-dee-ellipsoid">3D Ellipsoid</Link>
+          </li>
+          <li>
             <Link to="/mobius-strip">Mobius Strip</Link>
           </li>
         </ul>
@@ -62,6 +70,7 @@ function App() {
           <Route path="/mui" element={<MuiShowcase />} />
           <Route path="/lightshow" element={<LightShow />} />
           <Route path="/ai-lightshow" element={<AiLightShow />} />
+          <Route path="/alternating-sine-waves" element={<AlternatingSineWaves />} />
           <Route path="/factorial-spiral" element={<FactorialSpiral />} />
           <Route path="/polygon-generator" element={<PolygonGenerator />} />
           <Route path="/lissajous-lab" element={<LissajousLab />} />
@@ -69,6 +78,7 @@ function App() {
           <Route path="/three-dee-cube" element={<ThreeDeeCube />} />
           <Route path="/three-dee-sphere" element={<ThreeDeeSphere />} />
           <Route path="/three-dee-torus" element={<ThreeDeeTorus />} />
+          <Route path="/three-dee-ellipsoid" element={<ThreeDeeEllipsoid />} />
           <Route path="/mobius-strip" element={<MobiusStrip />} />
         </Routes>
       </div>

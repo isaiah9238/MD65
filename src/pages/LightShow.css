@@ -1,108 +1,77 @@
-.light-show-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: #1a001a;
-  padding: 2rem;
-  border-radius: 10px;
-}
-
-.title {
-  color: #fff;
-  margin-bottom: 2rem;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 3rem;
-  text-shadow: 0 0 10px #f0f, 0 0 20px #f0f, 0 0 30px #f0f;
-}
-
-.controls {
-  margin-bottom: 2rem;
-  display: flex;
-  gap: 10px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 5px;
-  margin-bottom: 2rem;
-  box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
-  padding: 10px;
-  background-color: #000;
-  border-radius: 5px;
-}
-
-.row {
-  display: contents;
-}
-
-.light {
-  width: 30px;
-  height: 30px;
-  background-color: #333;
-  border-radius: 50%;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.light.on {
-  background-color: #f0f;
-  box-shadow: 0 0 10px #f0f, 0 0 20px #f0f, 0 0 30px #f0f;
-}
-
-.control-button {
-  background-color: #f0f;
-  color: #000;
-  border: none;
-  padding: 10px 20px;
-  font-size: 1.2rem;
-  font-family: 'Orbitron', sans-serif;
-  cursor: pointer;
-  border-radius: 5px;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
-  text-transform: uppercase;
-}
-
-.control-button:hover {
-  background-color: #fff;
-  box-shadow: 0 0 15px #fff;
-}
-
-.control-button.active {
-  background-color: #fff;
-  box-shadow: 0 0 15px #fff;
-}
-
-.keyboard {
-  margin-top: 2rem;
-  display: flex;
-  gap: 10px;
-}
-
-.keyboard button {
-  background-color: #f0f;
-  color: #000;
-  border: none;
-  padding: 10px 20px;
-  font-size: 1.2rem;
-  font-family: 'Orbitron', sans-serif;
-  cursor: pointer;
-  border-radius: 5px;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
-  text-transform: uppercase;
-}
-
-.keyboard button:hover {
-  background-color: #fff;
-  box-shadow: 0 0 15px #fff;
-}
-
-.message {
-  color: #fff;
-  margin-bottom: 1rem;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1.5rem;
-  text-shadow: 0 0 10px #f0f, 0 0 20px #f0f, 0 0 30px #f0f;
-}
-
-
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+.light-show-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #111;
+  }
+  
+  .light-show-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    background-color: #222;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5), 0 0 30px rgba(255, 0, 255, 0.3);
+  }
+  
+  .title-glow {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px #f0f, 0 0 20px #f0f, 0 0 30px #f0f, 0 0 40px #f0f;
+    animation: glow 1.5s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    from {
+      text-shadow: 0 0 10px #f0f, 0 0 20px #f0f, 0 0 30px #f0f, 0 0 40px #f0f;
+    }
+    to {
+      text-shadow: 0 0 20px #f0f, 0 0 30px #f0f, 0 0 40px #f0f, 0 0 50px #f0f;
+    }
+  }
+  
+  .controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .controls button {
+    background-color: #444;
+    border: 2px solid #f0f;
+    color: #f0f;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+  }
+  
+  .controls button:hover, .controls button.active {
+    background-color: #f0f;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+  }
+  
+  .grid {
+    display: grid;
+  }
+  
+  .light {
+    background-color: #333;
+    border-radius: 50%;
+    transition: background-color 0.1s ease, box-shadow 0.1s ease;
+  }
+  
+  .light.on {
+    background-color: #f0f;
+    box-shadow: 0 0 15px #f0f, 0 0 25px #f0f;
+  }
+  
