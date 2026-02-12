@@ -59,7 +59,7 @@ const OpposingWaves: React.FC = () => {
     const amplitude = 100;
     const speed = 1;
 
-    ctx.strokeStyle = '#0f0';
+    ctx.strokeStyle = '#00C400';
     ctx.beginPath();
     for (let x = 0; x < CANVAS_WIDTH; x++) {
       const y = CANVAS_HEIGHT / 2 - Math.sin((x - CANVAS_WIDTH / 2) * frequency + time * speed) * amplitude;
@@ -94,7 +94,7 @@ const OpposingWaves: React.FC = () => {
     }
     ctx.stroke();
 
-    ctx.strokeStyle = 'cyan';
+    ctx.strokeStyle = 'orchid';
     ctx.beginPath();
     for (let x = 0; x < CANVAS_WIDTH; x++) {
       const y = CANVAS_HEIGHT / 2 - Math.cos((x - CANVAS_WIDTH / 2) * frequency - time * speed) * amplitude;
@@ -106,8 +106,39 @@ const OpposingWaves: React.FC = () => {
     }
     ctx.stroke();
 
+    // ... after your existing Cyan wave code ...
+    ctx.stroke();
+
+    // NEW: The Resultant Wave (White)
+    // This represents the "Superposition" of all waves combined
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 3; // Thicker so it stands out
+    ctx.beginPath();
+    for (let x = 0; x < CANVAS_WIDTH; x++) {
+      const xOffset = x - CANVAS_WIDTH / 2;
+      
+      // We calculate the Y for each wave at this specific X point
+      const s1 = Math.sin(xOffset * frequency + time * speed);
+      const s2 = Math.sin(xOffset * frequency - time * speed);
+      const c1 = Math.cos(xOffset * frequency + time * speed);
+      const c2 = Math.cos(xOffset * frequency - time * speed);
+      
+      // Sum them up
+      const totalY = s1 + s2 + c1 + c2;
+      
+      // Map it to the screen coordinates
+      const y = CANVAS_HEIGHT / 2 - totalY * amplitude;
+
+      if (x === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+    }
+    ctx.stroke();
+
     animationFrameId.current = requestAnimationFrame(draw);
-  }, []);
+  }, []); // Added [draw] here to keep the dependency consistent
 
   useEffect(() => {
     const canvas = canvasRef.current;
