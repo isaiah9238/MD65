@@ -29,7 +29,7 @@ const LightShow: React.FC = () => {
   const handleButtonClick = (newAnimation: string) => {
     stopAnimation();
     if (newAnimation === 'clear') {
-      setAnimation(null);
+      setAnimation("");
       clearGrid();
       return;
     }
