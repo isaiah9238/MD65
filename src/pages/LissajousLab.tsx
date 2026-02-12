@@ -25,13 +25,38 @@ const LissajousLab = () => {
     let time = 0;
 
     const render = () => {
-      // 1. Bottom Layer: Motion Trail
+      if (!ctx) return;
+
+      // 1. Background & Motion Trail
       ctx.globalAlpha = 1.0;
       ctx.fillStyle = 'rgba(0, 0, 0, 0.15)'; 
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+      // 2. NEW: Measurement Grid (Bottom Layer)
+      ctx.strokeStyle = 'rgba(0, 255, 0, 0.15)'; // Subtle Neon Green
+      ctx.lineWidth = 1;
+      const gridSize = 50;
+      for (let x = 0; x < canvas.width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y); ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+
+      // Stronger Center Axis Lines
+      ctx.strokeStyle = 'rgba(0, 255, 0, 0.4)';
+      ctx.beginPath();
+      ctx.moveTo(canvas.width / 2, 0); ctx.lineTo(canvas.width / 2, canvas.height);
+      ctx.moveTo(0, canvas.height / 2); ctx.lineTo(canvas.width, canvas.height / 2);
+      ctx.stroke();
+
       time += 1;
 
-      // 2. DRAW THE WHITE RESULTANT WAVE (BEHIND)
+      // 3. The Resultant (WHITE) Wave with Glow
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 3;
       ctx.shadowBlur = 15;
@@ -40,21 +65,17 @@ const LissajousLab = () => {
       ctx.beginPath();
       for (let i = 0; i < canvas.width; i++) {
         let totalY = 0;
-        // Summing all wave math
         waves.forEach(wave => {
             totalY += Math.sin(i * baseFreq * wave.freqRatio + time * 0.05) * 40;
         });
-
         const y = (canvas.height / 2) + totalY;
         if (i === 0) ctx.moveTo(i, y);
         else ctx.lineTo(i, y);
       }
       ctx.stroke();
-      
-      // Reset glow immediately so individual waves stay sharp
       ctx.shadowBlur = 0;
 
-      // 3. DRAW INDIVIDUAL COMPONENT WAVES (ON TOP)
+      // 4. Individual Component Waves (Top Layer)
       waves.forEach((wave) => {
         ctx.beginPath();
         ctx.strokeStyle = wave.color;
@@ -68,9 +89,6 @@ const LissajousLab = () => {
         }
         ctx.stroke();
       });
-
-      // Reset alpha for next frame
-      ctx.globalAlpha = 1.0;
 
       animationFrameId = requestAnimationFrame(render);
     };
