@@ -42,7 +42,7 @@ const OpposingWaves: React.FC = () => {
       ctx.stroke();
     }
 
-    ctx.strokeStyle = '#0f0';
+    ctx.strokeStyle = '#00ff00';
     ctx.lineWidth = 2;
 
     ctx.beginPath();
@@ -59,7 +59,7 @@ const OpposingWaves: React.FC = () => {
     const amplitude = 100;
     const speed = 1;
 
-    ctx.strokeStyle = '#00C400';
+    ctx.strokeStyle = '#fff01f';
     ctx.beginPath();
     for (let x = 0; x < CANVAS_WIDTH; x++) {
       const y = CANVAS_HEIGHT / 2 - Math.sin((x - CANVAS_WIDTH / 2) * frequency + time * speed) * amplitude;
@@ -82,7 +82,7 @@ const OpposingWaves: React.FC = () => {
     }
     ctx.stroke();
 
-    ctx.strokeStyle = 'magenta';
+    ctx.strokeStyle = '#00ffff';
     ctx.beginPath();
     for (let x = 0; x < CANVAS_WIDTH; x++) {
       const y = CANVAS_HEIGHT / 2 - Math.cos((x - CANVAS_WIDTH / 2) * frequency + time * speed) * amplitude;
@@ -94,7 +94,7 @@ const OpposingWaves: React.FC = () => {
     }
     ctx.stroke();
 
-    ctx.strokeStyle = 'orchid';
+    ctx.strokeStyle = '#00e5ff';
     ctx.beginPath();
     for (let x = 0; x < CANVAS_WIDTH; x++) {
       const y = CANVAS_HEIGHT / 2 - Math.cos((x - CANVAS_WIDTH / 2) * frequency - time * speed) * amplitude;
