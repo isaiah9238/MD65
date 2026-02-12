@@ -36,8 +36,8 @@ const ThreeDeeTorus: React.FC = () => {
       uniforms: {
         colorNear: { value: frontColor },
         colorFar: { value: backColor },
-        nearDepth: { value: 5.0 },
-        farDepth: { value: 25.0 }
+        nearDepth: { value: 8.0 },
+        farDepth: { value: 30.0 }
       },
       vertexShader: `
         varying float vDepth;

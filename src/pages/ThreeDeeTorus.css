@@ -10,9 +10,9 @@
   left: 50%;
   transform: translateX(-50%);
   padding: 10px 20px;
-  background-color: #0088ff; /* A nice mid-point blue */
-  border: 2px solid #00ffff;  /* Cyan glow border */
-  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  background-color: (#85FF00); /*// Lime Green */
+  border: 2px solid (#8B8000);  /*/ Dark Yellow / Gold*/
+  box-shadow: 0 0 10px rgb(16, 105, 10);
   border: none;
   border-radius: 5px;
   cursor: pointer;
