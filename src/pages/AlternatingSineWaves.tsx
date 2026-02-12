@@ -61,7 +61,7 @@ const AlternatingSineWaves: React.FC = () => {
 
     ctx.beginPath();
     for (let x = 0; x < CANVAS_WIDTH; x++) {
-      const y = CANVAS_HEIGHT / 2 + Math.sin(x * frequency + time * speed) * amplitude;
+      const y = CANVAS_HEIGHT / 2 - Math.sin((x - CANVAS_WIDTH / 2) * frequency + time * speed) * amplitude;
       if (x === 0) {
         ctx.moveTo(x, y);
       } else {
@@ -72,7 +72,7 @@ const AlternatingSineWaves: React.FC = () => {
 
     ctx.beginPath();
     for (let x = 0; x < CANVAS_WIDTH; x++) {
-      const y = CANVAS_HEIGHT / 2 + Math.sin(x * frequency - time * speed) * amplitude;
+      const y = CANVAS_HEIGHT / 2 - Math.sin((x - CANVAS_WIDTH / 2) * frequency - time * speed) * amplitude;
       if (x === 0) {
         ctx.moveTo(x, y);
       } else {
