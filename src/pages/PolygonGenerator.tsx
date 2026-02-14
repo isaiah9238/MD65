@@ -7,6 +7,7 @@ const PolygonGenerator: React.FC = () => {
   const chunksRef = useRef<Blob[]>([]);
   const [isRecording, setIsRecording] = useState(false);
   const animationFrameId = useRef<number | null>(null);
+  const [sides, setSides] = useState(3); // State for number of sides
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -17,41 +18,58 @@ const PolygonGenerator: React.FC = () => {
 
     const centerX = canvas.width / 2;
     const centerY = canvas.height / 2;
-    let radius = 20;
-    let sides = 3;
+    
+    // We only need to track rotation now. 
+    // Radius will be calculated based on this value inside the loop.
+    let rotation = 0;
+    let radius = 20; 
 
     ctx.strokeStyle = '#00ff00';
+    // ... rest of your setup
     ctx.lineWidth = 1;
     ctx.shadowBlur = 5;
     ctx.shadowColor = '#00ff00';
 
     const draw = () => {
-      if (sides <= 50) {
-        radius += 5;
-        ctx.beginPath();
-        for (let i = 0; i < sides; i++) {
-          const angle = (i / sides) * Math.PI * 2;
-          const x = centerX + Math.cos(angle) * radius;
-          const y = centerY + Math.sin(angle) * radius;
-          if (i === 0) {
-            ctx.moveTo(x, y);
-          } else {
-            ctx.lineTo(x, y);
-          }
-        }
-        ctx.closePath();
-        ctx.stroke();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // 1. Increment rotation (12 degrees per frame converted to radians)
+      const rotationStep = (Math.PI / 180) * 12;
+      rotation += rotationStep;
 
-        sides++;
-        animationFrameId.current = requestAnimationFrame(draw);
-      } else {
-        sides = 3;
+      // 2. Calculate radius based on rotation
+      // Every 2*PI (360 deg), radius increases by 10
+      radius = 20 + (rotation / (Math.PI * 2)) * 10;
+
+      // 3. Reset logic: If radius hits 400, reset rotation to start over
+      if (radius > 400) {
+        rotation = 0;
         radius = 20;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        animationFrameId.current = requestAnimationFrame(draw);
       }
+
+      ctx.beginPath();
+      for (let i = 0; i < sides; i++) {
+        // The angle for each vertex includes the current rotation
+        const angle = ((i / sides) * Math.PI * 2) + rotation;
+        const x = centerX + Math.cos(angle) * radius;
+        const y = centerY + Math.sin(angle) * radius;
+        
+        if (i === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      }
+      ctx.closePath();
+      ctx.stroke();
+
+      animationFrameId.current = requestAnimationFrame(draw);
     };
 
+    // Stop any previous animation frame
+    if (animationFrameId.current) {
+      cancelAnimationFrame(animationFrameId.current);
+    }
     draw();
 
     return () => {
@@ -59,7 +77,7 @@ const PolygonGenerator: React.FC = () => {
         cancelAnimationFrame(animationFrameId.current);
       }
     };
-  }, []);
+  }, [sides]); // Rerun effect if sides changes
 
   const handleRecord = () => {
     if (isRecording) {
@@ -91,7 +109,19 @@ const PolygonGenerator: React.FC = () => {
   return (
     <div>
       <div className="polygon-generator-container">
-        <h1 className="title">Polygons from 3 to 50 sides</h1>
+        <h1 className="title">Polygon Generator</h1>
+        <div className="controls">
+          <label htmlFor="sides-slider">Sides: {sides}</label>
+          <input
+            id="sides-slider"
+            type="range"
+            min="3"
+            max="50"
+            value={sides}
+            onChange={(e) => setSides(Number(e.target.value))}
+            className="slider"
+          />
+        </div>
         <canvas ref={canvasRef} width="800" height="800"></canvas>
       </div>
       <button onClick={handleRecord} className="record-button">
