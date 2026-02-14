@@ -1,78 +1,128 @@
+/* Update this in your PolygonGenerator.css */
 .polygon-generator-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: #000;
-    color: #fff;
-    padding: 20px;
-    border-radius: 10px;
-  }
-  
-  .title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 2em;
-    margin-bottom: 20px;
-    text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00;
-  }
-  
-  canvas {
-    border: 1px solid #00ff00;
-    background-color: #000;
-  }
+  background-color: #020617; /* Very deep Midnight Blue */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: #00ff00;
+}
 
-.record-button {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 10px 20px;
-  background-color: #00ff00;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 16px;
+.title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2em;
+  margin-bottom: 20px;
+  /* Triple glow for that neon sign effect */
+  text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00;
+}
+
+canvas {
+  background-color: #020617; 
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+  border-radius: 8px;
+  border: 1px solid #004400;
 }
 
 .controls {
-  margin-bottom: 20px;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 320px;
+  margin-top: 30px;
+  padding: 20px;
+  background: rgba(0, 20, 40, 0.5); /* Subtle dark backing for UI */
+  border-radius: 12px;
+  font-family: 'Courier New', Courier, monospace;
 }
 
+.control-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* THE SLIDER - Modern Thin Look */
 .slider {
   -webkit-appearance: none;
+  appearance: none;
   width: 100%;
-  height: 15px;
-  border-radius: 5px;
-  background: #00ff00;
+  height: 6px; 
+  border-radius: 3px;
+  background: #004400; /* Darker track provides contrast */
   outline: none;
-  opacity: 0.7;
-  -webkit-transition: .2s;
-  transition: opacity .2s;
+  margin-top: 10px;
+  cursor: pointer;
 }
 
-.slider:hover {
-  opacity: 1;
-}
-
+/* THE THUMB - High visibility grabber */
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 25px;
-  height: 25px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: #00ff00;
+  border: 2px solid #ffffff;
   cursor: pointer;
-  box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+  box-shadow: 0 0 15px #00ff00;
+  transition: transform 0.1s ease-in-out;
 }
 
-.slider::-moz-range-thumb {
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  background: #00ff00;
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* CHECKBOX Styling for Symmetry Mode */
+input[type="checkbox"] {
+  accent-color: #00ff00;
+  margin-right: 10px;
   cursor: pointer;
-  box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+  width: 18px;
+  height: 18px;
+}
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 10px 0;
+  font-size: 0.9em;
+}
+
+.button-group {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.action-button {
+  flex: 1;
+  padding: 12px;
+  background: transparent;
+  color: #00ff00;
+  border: 2px solid #00ff00;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.action-button:hover {
+  background: rgba(0, 255, 0, 0.2);
+  box-shadow: 0 0 15px #00ff00;
+}
+
+.action-button.recording {
+  border-color: #ff0000;
+  color: #ff0000;
+  animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 5px #ff0000; }
+  50% { box-shadow: 0 0 20px #ff0000; }
+  100% { box-shadow: 0 0 5px #ff0000; }
 }
