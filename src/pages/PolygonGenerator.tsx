@@ -91,6 +91,9 @@ const PolygonGenerator: React.FC = () => {
     let globalRotation = 0; 
 
     const draw = () => {
+      // 1. Fill the background so it's not transparent in saved files
+      ctx.fillStyle = "#020617"; // Your Midnight Blue color
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       globalRotation += (Math.PI / 180) * 1.2; 
       const pulse = (Math.sin(Date.now() / 800) + 1) / 2; 
