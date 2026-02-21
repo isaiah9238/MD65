@@ -1,106 +1,65 @@
-import React, { useRef, useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import './ThreeDeeCube.css';
 
-const ThreeDeeCube: React.FC = () => {
+export default function ThreeDeeCube() {
+  // We use a ref to attach the 3D canvas to a standard HTML div
   const mountRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
-  const [isRecording, setIsRecording] = useState(false);
 
   useEffect(() => {
     if (!mountRef.current) return;
 
-    const currentMount = mountRef.current;
+    // Grab the width and height of the container div, not the whole window
+    const width = mountRef.current.clientWidth;
+    const height = mountRef.current.clientHeight || 500; // Default height of 500px
 
-    // Scene, Camera, Renderer
+    // 1. Setup the Scene, Camera, and Renderer
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, currentMount.clientWidth / currentMount.clientHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-    renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
-    canvasRef.current = renderer.domElement;
-    currentMount.appendChild(renderer.domElement);
+    const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    
+    renderer.setSize(width, height);
+    mountRef.current.appendChild(renderer.domElement);
 
-    // Cube Geometry
-    const geometry = new THREE.BoxGeometry(10, 10, 10);
-    const material = new THREE.MeshStandardMaterial({ color: 0x00ff00, wireframe: true });
+    // 2. Create the Cube (Geometry + Material = Mesh)
+    const geometry = new THREE.BoxGeometry(1, 1, 1);
+    const material = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
     const cube = new THREE.Mesh(geometry, material);
+    
     scene.add(cube);
 
-    // Lighting
-    const pointLight = new THREE.PointLight(0xffffff);
-    pointLight.position.set(25, 25, 25);
-    const ambientLight = new THREE.AmbientLight(0xffffff);
-    scene.add(pointLight, ambientLight);
+    // Pull the camera back so we aren't inside the cube
+    camera.position.z = 3;
 
-    camera.position.z = 20;
-
-    // Animation Loop
+    // 3. The Animation Loop
+    let animationFrameId: number;
     const animate = () => {
-      requestAnimationFrame(animate);
+      animationFrameId = requestAnimationFrame(animate);
+      
+      // Rotate the cube a tiny bit every frame
       cube.rotation.x += 0.01;
       cube.rotation.y += 0.01;
+      
       renderer.render(scene, camera);
     };
-
     animate();
 
-    // Handle Resize
-    const handleResize = () => {
-        const width = currentMount.clientWidth;
-        const height = currentMount.clientHeight;
-        renderer.setSize(width, height);
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-    };
-
-    window.addEventListener('resize', handleResize);
-    handleResize();
-
+    // 4. Cleanup (Crucial for Vite's hot-reloading)
     return () => {
-      window.removeEventListener('resize', handleResize);
-      if (currentMount) {
-        currentMount.removeChild(renderer.domElement);
+      cancelAnimationFrame(animationFrameId);
+      if (mountRef.current) {
+         mountRef.current.removeChild(renderer.domElement);
       }
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
     };
   }, []);
 
-  const handleRecord = () => {
-    if (isRecording) {
-      mediaRecorderRef.current?.stop();
-      setIsRecording(false);
-    } else {
-      const stream = canvasRef.current?.captureStream(60);
-      mediaRecorderRef.current = new MediaRecorder(stream!, {
-        mimeType: 'video/webm;codecs=vp9'
-      });
-
-      chunksRef.current = [];
-      mediaRecorderRef.current.ondataavailable = (e) => chunksRef.current.push(e.data);
-
-      mediaRecorderRef.current.onstop = () => {
-        const blob = new Blob(chunksRef.current, { type: 'video/webm' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `ThreeDeeCube_${Date.now()}.webm`;
-        link.click();
-      };
-
-      mediaRecorderRef.current.start();
-      setIsRecording(true);
-    }
-  };
-
+  // This div acts as the window for our 3D scene
   return (
-    <div>
-      <div className="three-dee-cube-container" ref={mountRef} />
-      <button onClick={handleRecord} className="record-button">
-        {isRecording ? 'Stop Recording' : 'Start Recording'}
-      </button>
-    </div>
+    <div 
+      ref={mountRef} 
+      style={{ width: '100%', height: '500px', backgroundColor: '#000', borderRadius: '8px' }} 
+    />
   );
-};
-
-export default ThreeDeeCube;
+}
