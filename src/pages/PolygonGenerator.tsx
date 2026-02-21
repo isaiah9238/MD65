@@ -5,6 +5,9 @@ const PolygonGenerator: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationFrameId = useRef<number | null>(null);
   
+  // This is the new vault that keeps your rotation perfectly smooth!
+  const rotationRef = useRef<number>(0); 
+  
   // --- STATE CONTROLS ---
   const [sides, setSides] = useState(20);
   const [twist, setTwist] = useState(0.05);
@@ -42,7 +45,7 @@ const PolygonGenerator: React.FC = () => {
     }, 'image/png');
   };
 
-  // 2. Video Recorder Tool (Fixed "NewMediaRecorder" typo)
+  // 2. Video Recorder Tool 
   const handleRecord = () => {
     if (isRecording) {
       mediaRecorderRef.current?.stop();
@@ -50,7 +53,6 @@ const PolygonGenerator: React.FC = () => {
     } else {
       const stream = canvasRef.current?.captureStream(30);
       
-      // Fix: Use "MediaRecorder", not "NewMediaRecorder"
       mediaRecorderRef.current = new MediaRecorder(stream!, { 
         mimeType: 'video/webm;codecs=vp9' 
       });
@@ -88,14 +90,14 @@ const PolygonGenerator: React.FC = () => {
 
     const centerX = canvas.width / 2;
     const centerY = canvas.height / 2;
-    let globalRotation = 0; 
 
     const draw = () => {
-      // 1. Fill the background so it's not transparent in saved files
-      ctx.fillStyle = "#020617"; // Your Midnight Blue color
+      // The background is filled with Midnight Blue (the invisible eraser was removed)
+      ctx.fillStyle = "#020617"; 
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      globalRotation += (Math.PI / 180) * 1.2; 
+      
+      // We safely update the rotation vault here
+      rotationRef.current += (Math.PI / 180) * 1.2; 
       const pulse = (Math.sin(Date.now() / 800) + 1) / 2; 
 
       for (let r = 0; r <= 80; r += 8) { 
@@ -121,14 +123,10 @@ const PolygonGenerator: React.FC = () => {
           ctx.stroke();
         };
 
-        // 1. Yellow Base (Density 1)
-        if (baseVisible) drawShape(globalRotation, 60, 1, 0.8);
-
-        // 2. Green Star Overlay (User Density)
-        if (starVisible) drawShape(globalRotation, 120, density, 0.6);
-
-        // 3. Dual Mode (Cyan Mirror)
-        if (showSymmetry) drawShape(-globalRotation, 180, 1, 0.4);
+        // We pull the rotation directly from the vault
+        if (baseVisible) drawShape(rotationRef.current, 60, 1, 0.8);
+        if (starVisible) drawShape(rotationRef.current, 120, density, 0.6);
+        if (showSymmetry) drawShape(-rotationRef.current, 180, 1, 0.4);
       }
       animationFrameId.current = requestAnimationFrame(draw);
     };

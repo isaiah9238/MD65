@@ -31,17 +31,25 @@ const ThreeDeeSphere: React.FC = () => {
 
     // --- TEXTURE LOADING ---
     const textureLoader = new THREE.TextureLoader();
-    // We are using a public brick texture for testing. 
-    // To use your own, put an image in the public/ folder and change this to '/your-image.jpg'
-    const sphereTexture = textureLoader.load('https://threejsfundamentals.org/threejs/resources/images/wall.jpg');
+    
+    // 1. Load the color (The paint)
+    const colorTexture = textureLoader.load('https://threejs.org/examples/textures/brick_diffuse.jpg');
+    
+    // 2. Load the bump data (The physical grooves)
+    const bumpTexture = textureLoader.load('https://threejs.org/examples/textures/brick_bump.jpg');
 
     // Sphere Geometry (Increased segments from 32 to 64 for a perfectly smooth round edge)
     const geometry = new THREE.SphereGeometry(10, 64, 64);
+    
+    // 3. Update the material to use both textures
     const material = new THREE.MeshStandardMaterial({ 
-      map: sphereTexture, // This wraps the image around the sphere
-      roughness: 0.8,     // High roughness makes it look matte like stone/brick
+      map: colorTexture,       // Wraps the color
+      bumpMap: bumpTexture,    // Wraps the physical depth data
+      bumpScale: 0.2,          // Controls how "deep" the cracks look
+      roughness: 0.8,     
       metalness: 0.1
     });
+    
     const sphere = new THREE.Mesh(geometry, material);
     scene.add(sphere);
 

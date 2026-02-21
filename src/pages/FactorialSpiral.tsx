@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import './FactorialSpiral.css';
 
+// Your original recursive factorial math stays intact!
 const factorial = (n: number): number => {
   if (n === 0 || n === 1) {
     return 1;
@@ -26,40 +27,56 @@ const FactorialSpiral: React.FC = () => {
     const height = canvas.height;
     const centerX = width / 2;
     const centerY = height / 2;
-    const scale = 0.1;
-    let angle = 0;
-    let i = 1;
-
-    ctx.strokeStyle = '#00ff00';
-    ctx.lineWidth = 1;
-    ctx.shadowBlur = 10;
-    ctx.shadowColor = '#00ff00';
+    
+    let time = 0;
 
     const draw = () => {
-      if (i < 8) {
-        const fact = factorial(i);
-        const x = centerX + Math.cos(angle) * fact * scale;
-        const y = centerY + Math.sin(angle) * fact * scale;
-        ctx.lineTo(x, y);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(x, y);
+      // 1. Motion Trail Background
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+      ctx.fillRect(0, 0, width, height);
 
-        angle += (Math.PI / 180) * 88.88;
-        i++;
-        animationFrameId.current = requestAnimationFrame(draw);
-      } else {
-        i = 1;
-        angle = 0;
-        ctx.clearRect(0, 0, width, height);
-        ctx.beginPath();
-        ctx.moveTo(centerX, centerY);
-        animationFrameId.current = requestAnimationFrame(draw);
+      time += 0.01;
+
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY);
+
+      let currentAngle = 0;
+      const maxSteps = 60; // We can now comfortably render 60 factorials!
+      const scale = 2.5;   // Visual multiplier for the log curve
+
+      for (let i = 1; i <= maxSteps; i++) {
+        const fact = factorial(i);
+        
+        // 2. The Mathematical Fix: Logarithmic Scaling
+        // This compresses massive numbers into smooth pixel distances
+        const radius = Math.log(fact) * scale;
+
+        // 3. The Breathing Angle
+        // We use your 88.88 degree base, but gently rock it back and forth using time
+        const angleIncrement = (Math.PI / 180) * (88.88 + Math.sin(time) * 0.5);
+        currentAngle += angleIncrement;
+
+        const x = centerX + Math.cos(currentAngle) * radius;
+        const y = centerY + Math.sin(currentAngle) * radius;
+
+        ctx.lineTo(x, y);
+
+        // Draw a tiny white node at each factorial point
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x - 1, y - 1, 2, 2);
       }
+
+      ctx.strokeStyle = '#00ff00';
+      ctx.lineWidth = 1.5;
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = '#00ff00';
+      ctx.stroke();
+      ctx.shadowBlur = 0; // Reset shadow for performance
+
+      animationFrameId.current = requestAnimationFrame(draw);
     };
 
-    ctx.beginPath();
-    ctx.moveTo(centerX, centerY);
+    // Kick off the continuous animation loop
     draw();
 
     return () => {
@@ -98,13 +115,31 @@ const FactorialSpiral: React.FC = () => {
 
   return (
     <div>
-      <div className="factorial-spiral-container">
-        <h1 className="title">Factorial Spiral</h1>
-        <canvas ref={canvasRef} width="600" height="600"></canvas>
+      <div className="factorial-spiral-container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', background: '#000', padding: '20px' }}>
+        <h1 className="title" style={{ color: '#0f0', textShadow: '0 0 10px #0f0' }}>Factorial Spiral</h1>
+        <canvas 
+          ref={canvasRef} 
+          width="600" 
+          height="600" 
+          style={{ border: '2px solid #0f0', borderRadius: '8px', boxShadow: '0 0 20px rgba(0,255,0,0.3)' }}
+        />
+        <button 
+          onClick={handleRecord} 
+          className="record-button"
+          style={{ 
+            marginTop: '20px', 
+            padding: '10px 20px', 
+            backgroundColor: isRecording ? '#ff0000' : '#00ff00', 
+            color: isRecording ? '#fff' : '#000',
+            fontWeight: 'bold',
+            border: 'none',
+            borderRadius: '5px',
+            cursor: 'pointer'
+          }}
+        >
+          {isRecording ? 'Stop Recording' : 'Start Recording'}
+        </button>
       </div>
-      <button onClick={handleRecord} className="record-button">
-        {isRecording ? 'Stop Recording' : 'Start Recording'}
-      </button>
     </div>
   );
 };

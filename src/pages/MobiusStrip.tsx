@@ -1,19 +1,37 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
-import { ParametricGeometry } from 'three/examples/jsm/geometries/ParametricGeometry.js';
+// 1. Updated import path for modern Vite setups
+import { ParametricGeometry } from 'three/addons/geometries/ParametricGeometry.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import './MobiusStrip.css';
 
 const MobiusStrip: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const [isRecording, setIsRecording] = useState(false);
 
   useEffect(() => {
     if (!mountRef.current) return;
+    
+    // 2. The Ghost Canvas Fix
+    mountRef.current.innerHTML = '';
 
+    const currentMount = mountRef.current;
+    const width = currentMount.clientWidth;
+    const height = currentMount.clientHeight || 500;
+
+    // --- RESTORED CAMERA & SCENE ---
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, mountRef.current.clientWidth / mountRef.current.clientHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(mountRef.current.clientWidth, mountRef.current.clientHeight);
-    mountRef.current.appendChild(renderer.domElement);
+    scene.background = new THREE.Color(0x222222); // The dark grey void
+
+    const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+    
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(width, height);
+    canvasRef.current = renderer.domElement;
+    currentMount.appendChild(renderer.domElement);
 
     // Mobius Strip parametric function
     const mobiusFunction = (u: number, v: number, target: THREE.Vector3) => {
@@ -25,48 +43,118 @@ const MobiusStrip: React.FC = () => {
       target.set(x, y, z).multiplyScalar(10);
     };
 
-    const geometry = new ParametricGeometry(mobiusFunction, 25, 25);
-    const material = new THREE.MeshStandardMaterial({ color: 0x9932CC, wireframe: true, side: THREE.DoubleSide });
+    const geometry = new ParametricGeometry(mobiusFunction, 64, 64); 
+
+    // The Brushed Metal Material
+    const material = new THREE.MeshStandardMaterial({ 
+        color: 0xeeeeee, 
+        metalness: 0.6,  // Absorbs a little light
+        roughness: 0.3,  // Scatters the light across the curves
+        side: THREE.DoubleSide 
+    });
+    
     const mobiusStrip = new THREE.Mesh(geometry, material);
     scene.add(mobiusStrip);
 
-    const pointLight = new THREE.PointLight(0xffffff);
-    pointLight.position.set(20, 20, 20);
-    const ambientLight = new THREE.AmbientLight(0xffffff);
-    scene.add(pointLight, ambientLight);
+    // Studio Lighting (Crucial for making metal look good!)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+    scene.add(ambientLight);
 
+    const mainLight = new THREE.DirectionalLight(0xffffff, 2.5);
+    mainLight.position.set(20, 20, 20);
+    scene.add(mainLight);
+
+    const cyanRimLight = new THREE.DirectionalLight(0x00ffff, 2);
+    cyanRimLight.position.set(-20, -10, -20);
+    scene.add(cyanRimLight);
+
+    const magentaRimLight = new THREE.DirectionalLight(0xff00ff, 2);
+    magentaRimLight.position.set(20, -10, -20);
+    scene.add(magentaRimLight);
+
+    // Keep the camera pulled back!
     camera.position.z = 30;
 
+    // 4. Added OrbitControls
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+    let animationFrameId: number;
     const animate = () => {
-      requestAnimationFrame(animate);
+      animationFrameId = requestAnimationFrame(animate);
+      
       mobiusStrip.rotation.x += 0.005;
       mobiusStrip.rotation.y += 0.005;
+      
+      controls.update();
       renderer.render(scene, camera);
     };
 
     animate();
 
     const handleResize = () => {
-      if (mountRef.current) {
-        const width = mountRef.current.clientWidth;
-        const height = mountRef.current.clientHeight;
-        renderer.setSize(width, height);
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-      }
+      const newWidth = currentMount.clientWidth;
+      const newHeight = currentMount.clientHeight || 500;
+      renderer.setSize(newWidth, newHeight);
+      camera.aspect = newWidth / newHeight;
+      camera.updateProjectionMatrix();
     };
 
     window.addEventListener('resize', handleResize);
+    handleResize(); // Call once to ensure perfect fit
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      if (mountRef.current) {
-        mountRef.current.removeChild(renderer.domElement);
+      cancelAnimationFrame(animationFrameId);
+      if (currentMount) {
+        currentMount.innerHTML = '';
       }
+      controls.dispose();
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
     };
   }, []);
 
-  return <div className="mobius-strip-container" ref={mountRef} />;
+  // 5. Ported over your excellent recording function
+  const handleRecord = () => {
+    if (isRecording) {
+      mediaRecorderRef.current?.stop();
+      setIsRecording(false);
+    } else {
+      const stream = canvasRef.current?.captureStream(60);
+      mediaRecorderRef.current = new MediaRecorder(stream!, {
+        mimeType: 'video/webm;codecs=vp9'
+      });
+
+      chunksRef.current = [];
+      mediaRecorderRef.current.ondataavailable = (e) => chunksRef.current.push(e.data);
+
+      mediaRecorderRef.current.onstop = () => {
+        const blob = new Blob(chunksRef.current, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `MobiusStrip_${Date.now()}.webm`;
+        link.click();
+      };
+
+      mediaRecorderRef.current.start();
+      setIsRecording(true);
+    }
+  };
+
+  return (
+    <div>
+      <div className="mobius-strip-container" ref={mountRef} style={{ cursor: 'grab' }} />
+      <div className="controls" style={{ marginTop: '15px' }}>
+        <button onClick={handleRecord} className="record-button">
+          {isRecording ? 'Stop Recording' : 'Start Recording'}
+        </button>
+      </div>
+    </div>
+  );
 };
 
 export default MobiusStrip;
