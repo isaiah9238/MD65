@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-// 1. Import OrbitControls directly from the Three.js addons folder
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 export default function ThreeDeeCube() {
@@ -8,8 +7,6 @@ export default function ThreeDeeCube() {
 
   useEffect(() => {
     if (!mountRef.current) return;
-
-    // Clear out any ghost canvases
     mountRef.current.innerHTML = '';
 
     const width = mountRef.current.clientWidth;
@@ -22,29 +19,40 @@ export default function ThreeDeeCube() {
     renderer.setSize(width, height);
     mountRef.current.appendChild(renderer.domElement);
 
+    // 1. Swap the material to one that reacts to light
     const geometry = new THREE.BoxGeometry(1, 1, 1);
-    const material = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
+    const material = new THREE.MeshStandardMaterial({ 
+      color: 0x00aaff, // A nice solid blue
+      roughness: 0.2,  // Lower roughness makes it look shiny and smooth
+      metalness: 0.1   // Adds a tiny bit of physical weight to the look
+    });
     const cube = new THREE.Mesh(geometry, material);
     
     scene.add(cube);
     camera.position.z = 3;
 
-    // 2. Initialize OrbitControls
+    // 2. Add an Ambient Light (Base illumination)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4); 
+    scene.add(ambientLight);
+
+    // 3. Add a Directional Light (The "Sun")
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 2);
+    // Position the light up, to the right, and slightly in front of the cube
+    directionalLight.position.set(5, 5, 2); 
+    scene.add(directionalLight);
+
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true; // Adds a smooth, gliding friction effect
+    controls.enableDamping = true; 
     controls.dampingFactor = 0.05;
 
     let animationFrameId: number;
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
       
-      // We can keep the slow auto-rotation alongside your mouse controls!
       cube.rotation.x += 0.01;
       cube.rotation.y += 0.01;
       
-      // 3. Update the controls every frame (required for damping to work)
       controls.update();
-      
       renderer.render(scene, camera);
     };
     animate();
@@ -55,7 +63,6 @@ export default function ThreeDeeCube() {
          mountRef.current.innerHTML = ''; 
       }
       
-      // 4. Always dispose of controls to prevent memory leaks
       controls.dispose();
       geometry.dispose();
       material.dispose();
@@ -66,8 +73,7 @@ export default function ThreeDeeCube() {
   return (
     <div 
       ref={mountRef} 
-      // Added cursor: 'grab' so the mouse looks like a hand when hovering!
-      style={{ width: '100%', height: '500px', backgroundColor: '#000', borderRadius: '8px', cursor: 'grab' }} 
+      style={{ width: '100%', height: '500px', backgroundColor: '#111', borderRadius: '8px', cursor: 'grab' }} 
     />
   );
 }
