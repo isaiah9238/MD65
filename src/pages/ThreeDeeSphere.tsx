@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import './ThreeDeeSphere.css';
 
 const ThreeDeeSphere: React.FC = () => {
@@ -11,58 +12,90 @@ const ThreeDeeSphere: React.FC = () => {
 
   useEffect(() => {
     if (!mountRef.current) return;
+    
+    // BULLETPROOFING: Prevent the ghost canvas bug
+    mountRef.current.innerHTML = '';
 
     const currentMount = mountRef.current;
+    const width = currentMount.clientWidth;
+    const height = currentMount.clientHeight || 500;
 
     // Scene, Camera, Renderer
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, currentMount.clientWidth / currentMount.clientHeight, 0.1, 1000);
+    const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
     const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-    renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
+    
+    renderer.setSize(width, height);
     canvasRef.current = renderer.domElement;
     currentMount.appendChild(renderer.domElement);
 
-    // Sphere Geometry
-    const geometry = new THREE.SphereGeometry(10, 32, 32);
-    const material = new THREE.MeshStandardMaterial({ color: 0xff0000, wireframe: true });
+    // --- TEXTURE LOADING ---
+    const textureLoader = new THREE.TextureLoader();
+    // We are using a public brick texture for testing. 
+    // To use your own, put an image in the public/ folder and change this to '/your-image.jpg'
+    const sphereTexture = textureLoader.load('https://threejsfundamentals.org/threejs/resources/images/wall.jpg');
+
+    // Sphere Geometry (Increased segments from 32 to 64 for a perfectly smooth round edge)
+    const geometry = new THREE.SphereGeometry(10, 64, 64);
+    const material = new THREE.MeshStandardMaterial({ 
+      map: sphereTexture, // This wraps the image around the sphere
+      roughness: 0.8,     // High roughness makes it look matte like stone/brick
+      metalness: 0.1
+    });
     const sphere = new THREE.Mesh(geometry, material);
     scene.add(sphere);
 
-    // Lighting
-    const pointLight = new THREE.PointLight(0xffffff);
-    pointLight.position.set(25, 25, 25);
-    const ambientLight = new THREE.AmbientLight(0xffffff);
-    scene.add(pointLight, ambientLight);
+    // Lighting (Upgraded to show off the texture details)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+    scene.add(ambientLight);
 
-    camera.position.z = 20;
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+    dirLight.position.set(20, 20, 20);
+    scene.add(dirLight);
+
+    camera.position.z = 25;
+
+    // Add OrbitControls so you can drag and inspect the textured sphere
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
 
     // Animation Loop
+    let animationFrameId: number;
     const animate = () => {
-      requestAnimationFrame(animate);
-      sphere.rotation.x += 0.01;
-      sphere.rotation.y += 0.01;
+      animationFrameId = requestAnimationFrame(animate);
+      
+      // Auto-rotation (slowed down slightly so you can see the texture)
+      sphere.rotation.x += 0.002;
+      sphere.rotation.y += 0.005;
+      
+      controls.update(); // Required for damping
       renderer.render(scene, camera);
     };
-
     animate();
 
     // Handle Resize
     const handleResize = () => {
-        const width = currentMount.clientWidth;
-        const height = currentMount.clientHeight;
-        renderer.setSize(width, height);
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
+      const newWidth = currentMount.clientWidth;
+      const newHeight = currentMount.clientHeight || 500;
+      renderer.setSize(newWidth, newHeight);
+      camera.aspect = newWidth / newHeight;
+      camera.updateProjectionMatrix();
     };
 
     window.addEventListener('resize', handleResize);
-    handleResize();
+    handleResize(); // Initial call to fit perfectly
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(animationFrameId);
       if (currentMount) {
-        currentMount.removeChild(renderer.domElement);
+        currentMount.innerHTML = ''; // Wipe clean on unmount
       }
+      controls.dispose();
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
     };
   }, []);
 
@@ -95,8 +128,8 @@ const ThreeDeeSphere: React.FC = () => {
 
   return (
     <div>
-      <div className="three-dee-sphere-container" ref={mountRef} />
-      <button onClick={handleRecord} className="record-button">
+      <div className="three-dee-sphere-container" ref={mountRef} style={{ cursor: 'grab' }} />
+      <button onClick={handleRecord} className="record-button" style={{ marginTop: '10px' }}>
         {isRecording ? 'Stop Recording' : 'Start Recording'}
       </button>
     </div>
