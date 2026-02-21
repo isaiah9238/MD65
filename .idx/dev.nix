@@ -1,8 +1,12 @@
 { pkgs, ... }: {
-  channel = "stable-23.11";
+  # 1. Update the channel to a modern release
+  channel = "stable-24.11"; 
+  
   packages = [
-    pkgs.nodejs_20
+    # 2. Tell Nix to install Node 22 specifically
+    pkgs.nodejs_22 
   ];
+  
   idx = {
     extensions = [
       "vscodevim.vim"
