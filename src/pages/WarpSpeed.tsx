@@ -2,6 +2,12 @@ import React, { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import './WarpSpeed.css';
 
+interface StarVelocity {
+    x: number;
+    y: number;
+    z: number;
+}
+
 const WarpSpeed: React.FC = () => {
     const mountRef = useRef<HTMLDivElement>(null);
     const [isWarp, setIsWarp] = useState(false);
@@ -22,7 +28,7 @@ const WarpSpeed: React.FC = () => {
         const starCount = 5000;
         const starGeometry = new THREE.BufferGeometry();
         const starPositions = new Float32Array(starCount * 3);
-        const starVelocities = [];
+        const starVelocities: StarVelocity[] = [];
 
         for (let i = 0; i < starCount; i++) {
             const i3 = i * 3;
