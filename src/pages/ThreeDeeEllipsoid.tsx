@@ -6,14 +6,15 @@ const ThreeDeeEllipsoid: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!mountRef.current) return;
+    const mount = mountRef.current
+    if (!mount) return;
 
     // Scene, Camera, Renderer
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, mountRef.current.clientWidth / mountRef.current.clientHeight, 0.1, 1000);
+    const camera = new THREE.PerspectiveCamera(75, mount.clientWidth / mount.clientHeight, 0.1, 1000);
     const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(mountRef.current.clientWidth, mountRef.current.clientHeight);
-    mountRef.current.appendChild(renderer.domElement);
+    renderer.setSize(mount.clientWidth, mount.clientHeight);
+    mount.appendChild(renderer.domElement);
 
     // Ellipsoid Geometry
     const geometry = new THREE.SphereGeometry(8, 32, 32);
@@ -30,9 +31,10 @@ const ThreeDeeEllipsoid: React.FC = () => {
 
     camera.position.z = 30;
 
+    let animationFrameId: number;
     // Animation Loop
     const animate = () => {
-      requestAnimationFrame(animate);
+      animationFrameId = requestAnimationFrame(animate);
       ellipsoid.rotation.x += 0.01;
       ellipsoid.rotation.y += 0.005;
       renderer.render(scene, camera);
@@ -42,9 +44,9 @@ const ThreeDeeEllipsoid: React.FC = () => {
 
     // Handle Resize
     const handleResize = () => {
-        if (mountRef.current) {
-            const width = mountRef.current.clientWidth;
-            const height = mountRef.current.clientHeight;
+        if (mount) {
+            const width = mount.clientWidth;
+            const height = mount.clientHeight;
             renderer.setSize(width, height);
             camera.aspect = width / height;
             camera.updateProjectionMatrix();
@@ -55,9 +57,13 @@ const ThreeDeeEllipsoid: React.FC = () => {
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      if (mountRef.current) {
-        mountRef.current.removeChild(renderer.domElement);
+      if (mount) {
+        mount.removeChild(renderer.domElement);
       }
+      cancelAnimationFrame(animationFrameId);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
     };
   }, []);
 

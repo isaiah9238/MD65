@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import './LightShow.css';
 
@@ -40,77 +39,80 @@ const LightShow: React.FC = () => {
     setAnimation(newAnimation);
   };
 
-  const animate = useCallback((time: number) => {
-    if (time - lastUpdateTime.current > animationSpeed.current) {
-      lastUpdateTime.current = time;
-
-      setLights(prevLights => {
-        const newLights = prevLights.map(row => [...row]);
-
-        switch (animation) {
-          case 'random':
-            for (let i = 0; i < GRID_SIZE; i++) {
-              for (let j = 0; j < GRID_SIZE; j++) {
-                newLights[i][j] = Math.random() > 0.5;
-              }
-            }
-            animationSpeed.current = 200;
-            break;
-
-          case 'wave':
-            const waveTime = time / 500;
-            for (let i = 0; i < GRID_SIZE; i++) {
-              for (let j = 0; j < GRID_SIZE; j++) {
-                const val = Math.sin(j * 0.5 + waveTime) + Math.cos(i * 0.5 + waveTime);
-                newLights[i][j] = val > 1;
-              }
-            }
-             animationSpeed.current = 50;
-            break;
-
-          case 'pulse':
-            const pulseTime = time / 500;
-            const brightness = (Math.sin(pulseTime) + 1) / 2 > 0.5;
-            for (let i = 0; i < GRID_SIZE; i++) {
-              for (let j = 0; j < GRID_SIZE; j++) {
-                newLights[i][j] = brightness;
-              }
-            }
-            animationSpeed.current = 50;
-            break;
-
-          case 'rain':
-             for (let i = GRID_SIZE - 1; i > 0; i--) {
-              for (let j = 0; j < GRID_SIZE; j++) {
-                newLights[i][j] = newLights[i - 1][j];
-              }
-            }
-            for (let j = 0; j < GRID_SIZE; j++) {
-                newLights[0][j] = Math.random() > 0.8;
-            }
-            animationSpeed.current = 100;
-            break;
-
-          default:
-            break;
-        }
-        return newLights;
-      });
-    }
-
-    if (animation && animation !== 'pause') {
-      animationFrameId.current = requestAnimationFrame(animate);
-    }
-  }, [animation]);
-
   useEffect(() => {
     if (animation && animation !== 'pause') {
-      animationFrameId.current = requestAnimationFrame(animate);
+        const animate = (time: number) => {
+            if (time - lastUpdateTime.current > animationSpeed.current) {
+                lastUpdateTime.current = time;
+
+                setLights(prevLights => {
+                    const newLights = prevLights.map(row => [...row]);
+
+                    switch (animation) {
+                        case 'random': {
+                            for (let i = 0; i < GRID_SIZE; i++) {
+                                for (let j = 0; j < GRID_SIZE; j++) {
+                                    newLights[i][j] = Math.random() > 0.5;
+                                }
+                            }
+                            animationSpeed.current = 200;
+                            break;
+                        }
+
+                        case 'wave': {
+                            const waveTime = time / 500;
+                            for (let i = 0; i < GRID_SIZE; i++) {
+                                for (let j = 0; j < GRID_SIZE; j++) {
+                                    const val = Math.sin(j * 0.5 + waveTime) + Math.cos(i * 0.5 + waveTime);
+                                    newLights[i][j] = val > 1;
+                                }
+                            }
+                             animationSpeed.current = 50;
+                            break;
+                        }
+
+                        case 'pulse': {
+                            const pulseTime = time / 500;
+                            const brightness = (Math.sin(pulseTime) + 1) / 2 > 0.5;
+                            for (let i = 0; i < GRID_SIZE; i++) {
+                                for (let j = 0; j < GRID_SIZE; j++) {
+                                    newLights[i][j] = brightness;
+                                }
+                            }
+                            animationSpeed.current = 50;
+                            break;
+                        }
+
+                        case 'rain': {
+                             for (let i = GRID_SIZE - 1; i > 0; i--) {
+                              for (let j = 0; j < GRID_SIZE; j++) {
+                                newLights[i][j] = newLights[i - 1][j];
+                              }
+                            }
+                            for (let j = 0; j < GRID_SIZE; j++) {
+                                newLights[0][j] = Math.random() > 0.8;
+                            }
+                            animationSpeed.current = 100;
+                            break;
+                        }
+
+                        default:
+                            break;
+                    }
+                    return newLights;
+                });
+            }
+            animationFrameId.current = requestAnimationFrame(animate);
+        };
+
+        animationFrameId.current = requestAnimationFrame(animate);
+
     } else {
       stopAnimation();
     }
+
     return stopAnimation;
-  }, [animation, animate]);
+  }, [animation]);
 
   return (
     <div className="light-show-page">

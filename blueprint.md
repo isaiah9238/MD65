@@ -39,7 +39,16 @@ This project is a React-based web application that showcases various interactive
 *   **3D Torus:** A rotating wireframe torus.
 *   **3D Ellipsoid:** A rotating wireframe ellipsoid.
 *   **Mobius Strip:** A rotating wireframe Mobius strip.
+*   **3D Tube:** A rotating wireframe tube with adjustable inner radius, outer radius, and length.
 
 ## Current Plan
 
-There are no active plans. The project is open for new feature requests.
+### Add 3D Tube Visualization
+
+1.  **Create Component:** Create a new React component `ThreeDeeCylinder.tsx` for the 3D tube visualization.
+2.  **Implement 3D Scene:** Use `three.js` to render a tube.
+3.  **Add Controls:** Include sliders to adjust the inner radius, outer radius, and length of the tube.
+4.  **Add Styling:** Create a corresponding CSS file `ThreeDeeCylinder.css`.
+5.  **Integrate with Router:** Add a new route in `App.tsx` for the component.
+6.  **Update Home Page:** Add a navigation link to the new 3D Tube page on the home page.
+7.  **Update Blueprint:** Document the new feature in this `blueprint.md` file.

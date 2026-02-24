@@ -6,11 +6,12 @@ export default function ThreeDeeCube() {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!mountRef.current) return;
-    mountRef.current.innerHTML = '';
+    const mount = mountRef.current;
+    if (!mount) return;
+    mount.innerHTML = '';
 
-    const width = mountRef.current.clientWidth;
-    const height = mountRef.current.clientHeight || 500; 
+    const width = mount.clientWidth;
+    const height = mount.clientHeight || 500; 
 
     // 1. Set up the Scene and Camera
     const scene = new THREE.Scene();
@@ -21,7 +22,7 @@ export default function ThreeDeeCube() {
     renderer.setSize(width, height);
     renderer.shadowMap.enabled = true; // Crucial for shadows!
     renderer.shadowMap.type = THREE.PCFSoftShadowMap; // Makes the shadow edges softer
-    mountRef.current.appendChild(renderer.domElement);
+    mount.appendChild(renderer.domElement);
 
     // 3. Build the Room (The Inside-Out Box)
     const roomGeo = new THREE.BoxGeometry(10, 10, 10);
@@ -81,7 +82,7 @@ export default function ThreeDeeCube() {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
-      if (mountRef.current) mountRef.current.innerHTML = ''; 
+      if (mount) mount.innerHTML = ''; 
       
       controls.dispose();
       roomGeo.dispose();
