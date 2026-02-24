@@ -2,9 +2,16 @@
 
 ## Overview
 
-This project is a React-based web application that showcases various interactive components and features. It's designed to be a playground for exploring different front-end technologies, design patterns, and 3D visualizations using Three.js.
+This project is a React-based web application that showcases various interactive components and features. It's designed to be a playground for exploring different front-end technologies, design patterns, and 3D visualizations using Three.js. The application now features a modern, intuitive, and visually appealing user interface.
 
 ## Implemented Features
+
+### UI/UX Redesign
+
+*   **Modern Navigation:** A sleek, icon-based sidebar provides intuitive navigation.
+*   **Enhanced Visuals:** The application uses the Roboto font, a subtle background texture, and a refined color palette for a professional look and feel.
+*   **Improved Layout:** The main layout has been updated for better spacing and responsiveness.
+*   **Interactive Elements:** Interactive elements like sliders have a "glow" effect on hover for a more dynamic user experience.
 
 ### Component Showcase
 
@@ -39,16 +46,18 @@ This project is a React-based web application that showcases various interactive
 *   **3D Torus:** A rotating wireframe torus.
 *   **3D Ellipsoid:** A rotating wireframe ellipsoid.
 *   **Mobius Strip:** A rotating wireframe Mobius strip.
-*   **3D Tube:** A rotating wireframe tube with adjustable inner radius, outer radius, and length.
+*   **3D Cylinder:** A rotating wireframe cylinder.
+*   **3D Pyramid:** A rotating pyramid with adjustable sides, base size, and height.
+*   **Solar System:** An interactive 3D model of the solar system, with orbiting and rotating planets.
 
 ## Current Plan
 
-### Add 3D Tube Visualization
+### Add 3D Solar System Visualization
 
-1.  **Create Component:** Create a new React component `ThreeDeeCylinder.tsx` for the 3D tube visualization.
-2.  **Implement 3D Scene:** Use `three.js` to render a tube.
-3.  **Add Controls:** Include sliders to adjust the inner radius, outer radius, and length of the tube.
-4.  **Add Styling:** Create a corresponding CSS file `ThreeDeeCylinder.css`.
+1.  **Create Component:** Create a new React component `SolarSystem.tsx` for the 3D solar system visualization.
+2.  **Implement 3D Scene:** Use `three.js` to render the sun and planets, with the sun as a light source.
+3.  **Add Animation:** Animate the planets to orbit the sun and rotate on their own axes.
+4.  **Add Styling:** Create a corresponding CSS file `SolarSystem.css`.
 5.  **Integrate with Router:** Add a new route in `App.tsx` for the component.
-6.  **Update Home Page:** Add a navigation link to the new 3D Tube page on the home page.
+6.  **Update Navigation:** Add a navigation link to the new Solar System page in the sidebar.
 7.  **Update Blueprint:** Document the new feature in this `blueprint.md` file.

@@ -15,82 +15,59 @@ import ThreeDeeEllipsoid from './pages/ThreeDeeEllipsoid';
 import MobiusStrip from './pages/MobiusStrip';
 import ThreeDeeCylinder from './pages/ThreeDeeCylinder';
 import ThreeDeePyramid from './pages/ThreeDeePyramid';
+import SolarSystem from './pages/SolarSystem';
+import { FaHome, FaPalette, FaLightbulb, FaRobot, FaWaveSquare, FaInfinity, FaDrawPolygon, FaChartLine, FaCubes, FaGlobe, FaRing, FaEllipsisH } from 'react-icons/fa';
+import { GiWaveCrest } from "react-icons/gi";
+import { BsTriangle } from 'react-icons/bs';
+import { IoMdPlanet } from 'react-icons/io';
 import './App.css';
 
 function App() {
   return (
     <BrowserRouter>
-      <nav>
-        <ul>
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/mui">Material-UI</Link>
-          </li>
-          <li>
-            <Link to="/lightshow">Light Show</Link>
-          </li>
-          <li>
-            <Link to="/ai-lightshow">AI Light Show</Link>
-          </li>
-          <li>
-            <Link to="/opposing-waves">Opposing Waves</Link>
-          </li>
-          <li>
-            <Link to="/factorial-spiral">Factorial Spiral</Link>
-          </li>
-          <li>
-            <Link to="/polygon-generator">Polygon Generator</Link>
-          </li>
-          <li>
-            <Link to="/lissajous-lab">Lissajous Lab</Link>
-          </li>
-          <li>
-            <Link to="/universal-wave-lab">Universal Wave Lab</Link>
-          </li>
-          <li>
-            <Link to="/three-dee-cube">3D Cube</Link>
-          </li>
-          <li>
-            <Link to="/three-dee-sphere">3D Sphere</Link>
-          </li>
-          <li>
-            <Link to="/three-dee-torus">3D Torus</Link>
-          </li>
-          <li>
-            <Link to="/three-dee-ellipsoid">3D Ellipsoid</Link>
-          </li>
-          <li>
-            <Link to="/mobius-strip">Mobius Strip</Link>
-          </li>
-          <li>
-            <Link to="/three-dee-cylinder">3D Cylinder</Link>
-          </li>
-          <li>
-            <Link to="/three-dee-pyramid">3D Pyramid</Link>
-          </li>
-        </ul>
-      </nav>
-      <div className="content">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/mui" element={<MuiShowcase />} />
-          <Route path="/lightshow" element={<LightShow />} />
-          <Route path="/ai-lightshow" element={<AiLightShow />} />
-          <Route path="/opposing-waves" element={<OpposingWaves />} />
-          <Route path="/factorial-spiral" element={<FactorialSpiral />} />
-          <Route path="/polygon-generator" element={<PolygonGenerator />} />
-          <Route path="/lissajous-lab" element={<LissajousLab />} />
-          <Route path="/universal-wave-lab" element={<UniversalWaveLab />} />
-          <Route path="/three-dee-cube" element={<ThreeDeeCube />} />
-          <Route path="/three-dee-sphere" element={<ThreeDeeSphere />} />
-          <Route path="/three-dee-torus" element={<ThreeDeeTorus />} />
-          <Route path="/three-dee-ellipsoid" element={<ThreeDeeEllipsoid />} />
-          <Route path="/mobius-strip" element={<MobiusStrip />} />
-          <Route path="/three-dee-cylinder" element={<ThreeDeeCylinder />} />
-          <Route path="/three-dee-pyramid" element={<ThreeDeePyramid />} />
-        </Routes>
+      <div className="App">
+        <nav className="sidebar">
+          <ul>
+            <li><Link to="/"><FaHome /><span>Home</span></Link></li>
+            <li><Link to="/mui"><FaPalette /><span>Material-UI</span></Link></li>
+            <li><Link to="/lightshow"><FaLightbulb /><span>Light Show</span></Link></li>
+            <li><Link to="/ai-lightshow"><FaRobot /><span>AI Light Show</span></Link></li>
+            <li><Link to="/opposing-waves"><FaWaveSquare /><span>Opposing Waves</span></Link></li>
+            <li><Link to="/factorial-spiral"><FaInfinity /><span>Factorial Spiral</span></Link></li>
+            <li><Link to="/polygon-generator"><FaDrawPolygon /><span>Polygon Generator</span></Link></li>
+            <li><Link to="/lissajous-lab"><FaChartLine /><span>Lissajous Lab</span></Link></li>
+            <li><Link to="/universal-wave-lab"><GiWaveCrest /><span>Universal Wave Lab</span></Link></li>
+            <li><Link to="/three-dee-cube"><FaCubes /><span>3D Cube</span></Link></li>
+            <li><Link to="/three-dee-sphere"><FaGlobe /><span>3D Sphere</span></Link></li>
+            <li><Link to="/three-dee-torus"><FaRing /><span>3D Torus</span></Link></li>
+            <li><Link to="/three-dee-ellipsoid"><FaEllipsisH /><span>3D Ellipsoid</span></Link></li>
+            <li><Link to="/mobius-strip"><FaInfinity /><span>Mobius Strip</span></Link></li>
+            <li><Link to="/three-dee-cylinder"><FaRing /><span>3D Cylinder</span></Link></li>
+            <li><Link to="/three-dee-pyramid"><BsTriangle /><span>3D Pyramid</span></Link></li>
+            <li><Link to="/solar-system"><IoMdPlanet /><span>Solar System</span></Link></li>
+          </ul>
+        </nav>
+        <main className="content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/mui" element={<MuiShowcase />} />
+            <Route path="/lightshow" element={<LightShow />} />
+            <Route path="/ai-lightshow" element={<AiLightShow />} />
+            <Route path="/opposing-waves" element={<OpposingWaves />} />
+            <Route path="/factorial-spiral" element={<FactorialSpiral />} />
+            <Route path="/polygon-generator" element={<PolygonGenerator />} />
+            <Route path="/lissajous-lab" element={<LissajousLab />} />
+            <Route path="/universal-wave-lab" element={<UniversalWaveLab />} />
+            <Route path="/three-dee-cube" element={<ThreeDeeCube />} />
+            <Route path="/three-dee-sphere" element={<ThreeDeeSphere />} />
+            <Route path="/three-dee-torus" element={<ThreeDeeTorus />} />
+            <Route path="/three-dee-ellipsoid" element={<ThreeDeeEllipsoid />} />
+            <Route path="/mobius-strip" element={<MobiusStrip />} />
+            <Route path="/three-dee-cylinder" element={<ThreeDeeCylinder />} />
+            <Route path="/three-dee-pyramid" element={<ThreeDeePyramid />} />
+            <Route path="/solar-system" element={<SolarSystem />} />
+          </Routes>
+        </main>
       </div>
     </BrowserRouter>
   );
