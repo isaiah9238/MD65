@@ -49,15 +49,17 @@ This project is a React-based web application that showcases various interactive
 *   **3D Cylinder:** A rotating wireframe cylinder.
 *   **3D Pyramid:** A rotating pyramid with adjustable sides, base size, and height.
 *   **Solar System:** An interactive 3D model of the solar system, with orbiting and rotating planets.
+*   **Serpentine:** A long, serpentine-like object with tapered ends that moves around the viewport with alternating purple and yellow segments.
+*   **Particle Fountain:** An interactive 3D particle fountain with adjustable particle count, color, and strength.
 
 ## Current Plan
 
-### Add 3D Solar System Visualization
+### Add Particle Fountain Visualization
 
-1.  **Create Component:** Create a new React component `SolarSystem.tsx` for the 3D solar system visualization.
-2.  **Implement 3D Scene:** Use `three.js` to render the sun and planets, with the sun as a light source.
-3.  **Add Animation:** Animate the planets to orbit the sun and rotate on their own axes.
-4.  **Add Styling:** Create a corresponding CSS file `SolarSystem.css`.
-5.  **Integrate with Router:** Add a new route in `App.tsx` for the component.
-6.  **Update Navigation:** Add a navigation link to the new Solar System page in the sidebar.
+1.  **Create Component and Styling:** Create a new React component `ParticleFountain.tsx` and a corresponding CSS file `ParticleFountain.css` to style the component and its interactive controls.
+2.  **Implement Particle System:** Use `three.js` to create a particle system to manage thousands of individual particles, each with its own position, velocity, and lifespan.
+3.  **Simulate Physics:** In the animation loop, update the position of each particle based on a simulated gravity effect, causing the particles to rise and fall like a real fountain.
+4.  **Add Interactivity:** Implement a control panel with sliders and a color picker to allow real-time customization of the particle count, color, and fountain strength.
+5.  **Integrate with Router:** Add a new route in `App.tsx` for the `/particle-fountain` path.
+6.  **Update Navigation:** Add a navigation link to the new "Particle Fountain" page in the sidebar, using a unique icon from `react-icons`.
 7.  **Update Blueprint:** Document the new feature in this `blueprint.md` file.

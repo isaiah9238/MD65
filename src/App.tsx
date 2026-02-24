@@ -16,8 +16,10 @@ import MobiusStrip from './pages/MobiusStrip';
 import ThreeDeeCylinder from './pages/ThreeDeeCylinder';
 import ThreeDeePyramid from './pages/ThreeDeePyramid';
 import SolarSystem from './pages/SolarSystem';
+import Serpentine from './pages/Serpentine';
+import ParticleFountain from './pages/ParticleFountain';
 import { FaHome, FaPalette, FaLightbulb, FaRobot, FaWaveSquare, FaInfinity, FaDrawPolygon, FaChartLine, FaCubes, FaGlobe, FaRing, FaEllipsisH } from 'react-icons/fa';
-import { GiWaveCrest } from "react-icons/gi";
+import { GiWaveCrest, GiSnake, GiFountain } from "react-icons/gi";
 import { BsTriangle } from 'react-icons/bs';
 import { IoMdPlanet } from 'react-icons/io';
 import './App.css';
@@ -45,6 +47,8 @@ function App() {
             <li><Link to="/three-dee-cylinder"><FaRing /><span>3D Cylinder</span></Link></li>
             <li><Link to="/three-dee-pyramid"><BsTriangle /><span>3D Pyramid</span></Link></li>
             <li><Link to="/solar-system"><IoMdPlanet /><span>Solar System</span></Link></li>
+            <li><Link to="/serpentine"><GiSnake /><span>Serpentine</span></Link></li>
+            <li><Link to="/particle-fountain"><GiFountain /><span>Particle Fountain</span></Link></li>
           </ul>
         </nav>
         <main className="content">
@@ -66,6 +70,8 @@ function App() {
             <Route path="/three-dee-cylinder" element={<ThreeDeeCylinder />} />
             <Route path="/three-dee-pyramid" element={<ThreeDeePyramid />} />
             <Route path="/solar-system" element={<SolarSystem />} />
+            <Route path="/serpentine" element={<Serpentine />} />
+            <Route path="/particle-fountain" element={<ParticleFountain />} />
           </Routes>
         </main>
       </div>
