@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project is a React-based web application that showcases various interactive components and features. It's designed to be a playground for exploring different front-end technologies, design patterns, and 3D visualizations using Three.js. The application now features a modern, intuitive, and visually appealing user interface.
+This project is a React-based web application that showcases various interactive components and features. It's designed to be a playground for exploring different front-end technologies, design patterns, and 3D visualizations using Three.js. The application now features a modern, intuitive, and visually appealing user interface, starting with a clean and welcoming home page.
 
 ## Implemented Features
 
@@ -12,11 +12,12 @@ This project is a React-based web application that showcases various interactive
 *   **Enhanced Visuals:** The application uses the Roboto font, a subtle background texture, and a refined color palette for a professional look and feel.
 *   **Improved Layout:** The main layout has been updated for better spacing and responsiveness.
 *   **Interactive Elements:** Interactive elements like sliders have a "glow" effect on hover for a more dynamic user experience.
+*   **Redesigned Home Page:** The home page has been revamped to provide a clean, welcoming introduction, removing the previous redundant list of links.
 
 ### Component Showcase
 
-*   A page that displays a collection of Material-UI components.
-*   Serves as a reference for the available UI elements and their usage.
+*   An expanded page that displays a wide collection of Material-UI components, including buttons, text fields, checkboxes, radio buttons, switches, and sliders.
+*   Serves as a comprehensive reference for the available UI elements, organized in a clean, readable layout.
 
 ### Interactive Light Show
 
@@ -51,15 +52,12 @@ This project is a React-based web application that showcases various interactive
 *   **Solar System:** An interactive 3D model of the solar system, with orbiting and rotating planets.
 *   **Serpentine:** A long, serpentine-like object with tapered ends that moves around the viewport with alternating purple and yellow segments.
 *   **Particle Fountain:** An interactive 3D particle fountain with adjustable particle count, color, and strength.
+*   **Warp Speed:** A 3D starfield that can be switched into a "warp speed" mode, creating a tunnel effect of streaking stars.
 
 ## Current Plan
 
-### Add Particle Fountain Visualization
+### Housekeeping and UI Polish
 
-1.  **Create Component and Styling:** Create a new React component `ParticleFountain.tsx` and a corresponding CSS file `ParticleFountain.css` to style the component and its interactive controls.
-2.  **Implement Particle System:** Use `three.js` to create a particle system to manage thousands of individual particles, each with its own position, velocity, and lifespan.
-3.  **Simulate Physics:** In the animation loop, update the position of each particle based on a simulated gravity effect, causing the particles to rise and fall like a real fountain.
-4.  **Add Interactivity:** Implement a control panel with sliders and a color picker to allow real-time customization of the particle count, color, and fountain strength.
-5.  **Integrate with Router:** Add a new route in `App.tsx` for the `/particle-fountain` path.
-6.  **Update Navigation:** Add a navigation link to the new "Particle Fountain" page in the sidebar, using a unique icon from `react-icons`.
-7.  **Update Blueprint:** Document the new feature in this `blueprint.md` file.
+1.  **Revamp Home Page:** Removed the outdated list of links and created a more polished, welcoming introduction to the project.
+2.  **Expand Material-UI Showcase:** Expanded the Material-UI page to include a wider variety of components like sliders, switches, and radio buttons, presented in a more organized layout.
+3.  **Update Blueprint:** Documented these improvements in this `blueprint.md` file.
