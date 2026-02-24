@@ -14,6 +14,7 @@ import ThreeDeeTorus from './pages/ThreeDeeTorus';
 import ThreeDeeEllipsoid from './pages/ThreeDeeEllipsoid';
 import MobiusStrip from './pages/MobiusStrip';
 import ThreeDeeCylinder from './pages/ThreeDeeCylinder';
+import ThreeDeePyramid from './pages/ThreeDeePyramid';
 import './App.css';
 
 function App() {
@@ -66,6 +67,9 @@ function App() {
           <li>
             <Link to="/three-dee-cylinder">3D Cylinder</Link>
           </li>
+          <li>
+            <Link to="/three-dee-pyramid">3D Pyramid</Link>
+          </li>
         </ul>
       </nav>
       <div className="content">
@@ -85,6 +89,7 @@ function App() {
           <Route path="/three-dee-ellipsoid" element={<ThreeDeeEllipsoid />} />
           <Route path="/mobius-strip" element={<MobiusStrip />} />
           <Route path="/three-dee-cylinder" element={<ThreeDeeCylinder />} />
+          <Route path="/three-dee-pyramid" element={<ThreeDeePyramid />} />
         </Routes>
       </div>
     </BrowserRouter>

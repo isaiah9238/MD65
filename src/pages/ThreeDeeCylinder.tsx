@@ -11,34 +11,62 @@ const ThreeDeeCylinder: React.FC = () => {
     useEffect(() => {
         const mount = mountRef.current;
         if (!mount) return;
+        mount.innerHTML = ''; // Clear previous renderer
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(75, mount.clientWidth / mount.clientHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer();
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.setSize(mount.clientWidth, mount.clientHeight);
         mount.appendChild(renderer.domElement);
 
-        const geometry = new THREE.CylinderGeometry(outerRadius, outerRadius, length, 32, 1, true);
-        const innerGeometry = new THREE.CylinderGeometry(innerRadius, innerRadius, length, 32, 1, true);
-        
-        const material = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
+        // Material
+        const material = new THREE.MeshStandardMaterial({ 
+            color: 0x4F738E, 
+            wireframe: false, 
+            side: THREE.DoubleSide 
+        });
 
-        const outerCylinder = new THREE.Mesh(geometry, material);
-        const innerCylinder = new THREE.Mesh(innerGeometry, material);
+        // Geometries
+        const cylinderGeo = new THREE.CylinderGeometry(outerRadius, outerRadius, length, 32, 1, true);
+        const innerCylinderGeo = new THREE.CylinderGeometry(innerRadius, innerRadius, length, 32, 1, true);
+        const topRingGeo = new THREE.RingGeometry(innerRadius, outerRadius, 32);
+        const bottomRingGeo = new THREE.RingGeometry(innerRadius, outerRadius, 32);
+
+        // Meshes
+        const outerCylinder = new THREE.Mesh(cylinderGeo, material);
+        const innerCylinder = new THREE.Mesh(innerCylinderGeo, material);
+        const topRing = new THREE.Mesh(topRingGeo, material);
+        const bottomRing = new THREE.Mesh(bottomRingGeo, material);
+
+        // Position the rings
+        topRing.position.y = length / 2;
+        topRing.rotation.x = Math.PI / 2; 
+
+        bottomRing.position.y = -length / 2;
+        bottomRing.rotation.x = Math.PI / 2;
 
         const tube = new THREE.Group();
         tube.add(outerCylinder);
         tube.add(innerCylinder);
+        tube.add(topRing);
+        tube.add(bottomRing);
 
         scene.add(tube);
+        
+        // Lights
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+        directionalLight.position.set(5, 10, 7.5);
+        scene.add(directionalLight);
 
-        camera.position.z = 10;
+        camera.position.z = 12;
 
         let animationFrameId: number;
         const animate = () => {
             animationFrameId = requestAnimationFrame(animate);
-            tube.rotation.x += 0.01;
-            tube.rotation.y += 0.01;
+            tube.rotation.x += 0.005;
+            tube.rotation.y += 0.005;
             renderer.render(scene, camera);
         };
 
@@ -62,8 +90,10 @@ const ThreeDeeCylinder: React.FC = () => {
                 mount.removeChild(renderer.domElement);
             }
             cancelAnimationFrame(animationFrameId);
-            geometry.dispose();
-            innerGeometry.dispose();
+            cylinderGeo.dispose();
+            innerCylinderGeo.dispose();
+            topRingGeo.dispose();
+            bottomRingGeo.dispose();
             material.dispose();
             renderer.dispose();
         };
@@ -71,9 +101,10 @@ const ThreeDeeCylinder: React.FC = () => {
 
     return (
         <div className="three-dee-cylinder-container">
+             <div ref={mountRef} className="three-dee-cylinder-mount"></div>
             <div className="controls">
                 <label>
-                    Inner Radius: {innerRadius}
+                    Inner Radius: {innerRadius.toFixed(1)}
                     <input 
                         type="range" 
                         min="0.1" 
@@ -84,10 +115,10 @@ const ThreeDeeCylinder: React.FC = () => {
                     />
                 </label>
                 <label>
-                    Outer Radius: {outerRadius}
+                    Outer Radius: {outerRadius.toFixed(1)}
                     <input 
                         type="range" 
-                        min="0.2" 
+                        min={innerRadius + 0.1} 
                         max="10" 
                         step="0.1" 
                         value={outerRadius} 
@@ -106,7 +137,6 @@ const ThreeDeeCylinder: React.FC = () => {
                     />
                 </label>
             </div>
-            <div ref={mountRef} className="three-dee-cylinder-mount"></div>
         </div>
     );
 };
