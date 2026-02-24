@@ -1,15 +1,5 @@
 {
   "projects": {
     "default": "island44is"
-  },
-  "targets": {
-    "island44is": {
-      "hosting": {
-        "ai-prototype": [
-          "island44is"
-        ]
-      }
-    }
-  },
-  "etags": {}
+  }
 }
