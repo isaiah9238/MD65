@@ -19,7 +19,8 @@ import SolarSystem from './pages/SolarSystem';
 import Serpentine from './pages/Serpentine';
 import ParticleFountain from './pages/ParticleFountain';
 import WarpSpeed from './pages/WarpSpeed';
-import { FaHome, FaPalette, FaLightbulb, FaRobot, FaWaveSquare, FaInfinity, FaDrawPolygon, FaChartLine, FaCubes, FaGlobe, FaRing, FaEllipsisH, FaRocket } from 'react-icons/fa';
+import BowlingAlley from './pages/BowlingAlley';
+import { FaHome, FaPalette, FaLightbulb, FaRobot, FaWaveSquare, FaInfinity, FaDrawPolygon, FaChartLine, FaCubes, FaGlobe, FaRing, FaEllipsisH, FaRocket, FaBowlingBall } from 'react-icons/fa';
 import { GiWaveCrest, GiSnake, GiFountain } from "react-icons/gi";
 import { BsTriangle } from 'react-icons/bs';
 import { IoMdPlanet } from 'react-icons/io';
@@ -51,6 +52,7 @@ function App() {
             <li><Link to="/serpentine"><GiSnake /><span>Serpentine</span></Link></li>
             <li><Link to="/particle-fountain"><GiFountain /><span>Particle Fountain</span></Link></li>
             <li><Link to="/warp-speed"><FaRocket /><span>Warp Speed</span></Link></li>
+            <li><Link to="/bowling-alley"><FaBowlingBall /><span>Bowling Alley</span></Link></li>
           </ul>
         </nav>
         <main className="content">
@@ -75,6 +77,7 @@ function App() {
             <Route path="/serpentine" element={<Serpentine />} />
             <Route path="/particle-fountain" element={<ParticleFountain />} />
             <Route path="/warp-speed" element={<WarpSpeed />} />
+            <Route path="/bowling-alley" element={<BowlingAlley />} />
           </Routes>
         </main>
       </div>
