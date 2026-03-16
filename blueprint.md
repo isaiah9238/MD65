@@ -17,6 +17,30 @@ This project is an interactive 3D bowling game built with React, Three.js, and t
 *   **Custom Font:** The score is displayed using a custom-designed bitmap font for a unique visual style.
 *   **Reset Mechanism:** A "Reset Pins" button allows the user to start a new frame at any time.
 
+## Additional Features
+
+*   AI Light Show
+*   Pin-Collecting Animal
+*   Bitmap Text
+*   Factorial Spiral
+*   Light Show
+*   Lissajous Lab
+*   Mobius Strip
+*   MUI Showcase
+*   Opposing Waves
+*   Particle Fountain
+*   Polygon Generator
+*   Serpentine
+*   Solar System
+*   3D Cube
+*   3D Cylinder
+*   3D Ellipsoid
+*   3D Pyramid
+*   3D Sphere
+*   3D Torus
+*   Universal Wave Lab
+*   Warp Speed
+
 ## Current Request: New Features
 
 The user has requested the following new features to be added to the game:

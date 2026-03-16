@@ -3,25 +3,32 @@ import { useFrame } from '@react-three/fiber';
 import { useBox } from '@react-three/cannon';
 import * as THREE from 'three';
 
-const Animal = ({ pins, setPins }) => {
+interface Pin {
+  id: number;
+  position: [number, number, number];
+  isDown: boolean;
+}
+
+interface AnimalProps {
+  fallenPins: Pin[];
+  setPins: React.Dispatch<React.SetStateAction<Pin[]>>;
+}
+
+const Animal: React.FC<AnimalProps> = ({ fallenPins, setPins }) => {
   const [ref, api] = useBox(() => ({ mass: 1, position: [0, 1, -40] }));
-  const collectedPins = useRef([]);
+  const collectedPins = useRef<Pin[]>([]);
 
   useEffect(() => {
-    const fallenPins = pins.filter(p => {
-        //This is a placeholder for checking if a pin has fallen
-        return p.props.position[1] < 0.5;
-    });
     collectedPins.current = fallenPins;
-  }, [pins]);
+  }, [fallenPins]);
 
   useFrame(() => {
     if (collectedPins.current.length > 0) {
       const targetPin = collectedPins.current[0];
-      const targetPosition = new THREE.Vector3(...targetPin.props.position);
+      const targetPosition = new THREE.Vector3(...targetPin.position);
 
       const currentPosition = new THREE.Vector3();
-        ref.current.getWorldPosition(currentPosition);
+      (ref.current as THREE.Mesh).getWorldPosition(currentPosition);
 
 
       const direction = targetPosition.clone().sub(currentPosition).normalize();
@@ -31,15 +38,14 @@ const Animal = ({ pins, setPins }) => {
 
       if (currentPosition.distanceTo(targetPosition) < 1) {
         // Remove the pin from the scene
-        const remainingPins = pins.filter(p => p.key !== targetPin.key);
-        setPins(remainingPins);
+        setPins((prevPins) => prevPins.filter(p => p.id !== targetPin.id));
         collectedPins.current.shift();
       }
     }
   });
 
   return (
-    <mesh ref={ref}>
+    <mesh ref={ref as any}>
       <boxGeometry args={[1, 1, 1]} />
       <meshStandardMaterial color="orange" />
     </mesh>

@@ -1,15 +1,15 @@
-import { Physics, usePlane, useSphere, useCylinder, useBox } from '@react-three/cannon';
+import { Physics, usePlane, useSphere, useCylinder, useBox, PlaneProps } from '@react-three/cannon';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars, Plane as DreiPlane } from '@react-three/drei';
-import { useRef, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import * as THREE from 'three';
 import BitmapText from './BitmapText';
 import Animal from './Animal';
 
-function Ground(props) {
+function Ground(props: PlaneProps) {
   const [ref] = usePlane(() => ({ rotation: [-Math.PI / 2, 0, 0], ...props }))
   return (
-    <mesh ref={ref} receiveShadow>
+    <mesh ref={ref as any} receiveShadow>
       <planeGeometry args={[1000, 1000]} />
       <meshStandardMaterial color="#f0f0f0" />
     </mesh>
@@ -39,11 +39,11 @@ function Lane() {
         <planeGeometry args={[18, 60]} />
         <meshStandardMaterial color="#603030" />
       </DreiPlane>
-      <mesh ref={gutterLeftRef}>
+      <mesh ref={gutterLeftRef as any}>
         <boxGeometry args={[1, 1, 60]} />
         <meshStandardMaterial color="#221111" />
       </mesh>
-      <mesh ref={gutterRightRef}>
+      <mesh ref={gutterRightRef as any}>
         <boxGeometry args={[1, 1, 60]} />
         <meshStandardMaterial color="#221111" />
       </mesh>
@@ -51,14 +51,24 @@ function Lane() {
   );
 }
 
-function Ball({ onBallReset }) {
+interface BallProps {
+    onBallReset: () => void;
+}
+
+function Ball({ onBallReset }: BallProps) {
     const { camera } = useThree();
     const [ref, api] = useSphere(() => ({ mass: 1, position: [0, 1, 20] }));
     const [thrown, setThrown] = useState(false);
     const [isDragging, setIsDragging] = useState(false);
-    const [initialMousePos, setInitialMousePos] = useState(null);
+    const [initialMousePos, setInitialMousePos] = useState<{ x: number, y: number } | null>(null);
+    const currentPosition = new THREE.Vector3();
+
+    interface MouseEvent {
+        clientX: number;
+        clientY: number;
+    }
   
-    const handleMouseDown = (e) => {
+    const handleMouseDown = (e: MouseEvent) => {
         if (thrown) return;
         const { clientX, clientY } = e;
         setInitialMousePos({ x: clientX, y: clientY });
@@ -66,8 +76,8 @@ function Ball({ onBallReset }) {
         document.body.style.cursor = 'grabbing';
       };
     
-      const handleMouseUp = (e) => {
-        if (isDragging) {
+      const handleMouseUp = (e: MouseEvent) => {
+        if (isDragging && initialMousePos) {
           const { clientX, clientY } = e;
           const deltaX = clientX - initialMousePos.x;
           const deltaY = clientY - initialMousePos.y;
@@ -78,7 +88,7 @@ function Ball({ onBallReset }) {
         document.body.style.cursor = 'auto';
       };
 
-      const handleMouseMove = (e) => {
+      const handleMouseMove = (e: MouseEvent) => {
         if (isDragging) {
             const { clientX, clientY } = e;
             const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -1);
@@ -94,16 +104,16 @@ function Ball({ onBallReset }) {
       }
 
     useEffect(() => {
-        const handleKeyDown = (e) => {
+        const handleKeyDown = (e: KeyboardEvent) => {
             if (thrown) return;
 
-            ref.current.getWorldPosition(currentPosition);
+            (ref.current as THREE.Mesh).getWorldPosition(currentPosition);
 
             if (e.key === 'ArrowLeft') {
-                api.position.set(currentPosition.x - 0.2, 1, 20);
+                api.position.set(currentPosition.x - 0.5, 1, 20);
             }
             if (e.key === 'ArrowRight') {
-                api.position.set(currentPosition.x + 0.2, 1, 20);
+                api.position.set(currentPosition.x + 0.5, 1, 20);
             }
             if (e.key === ' ') {
                 api.applyImpulse([0, 0, -20], [0, 0, 0]);
@@ -113,12 +123,11 @@ function Ball({ onBallReset }) {
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [api, thrown, ref]);
-
-    const currentPosition = new THREE.Vector3();
+    }, [api, thrown, ref, currentPosition]);
 
     useFrame(() => {
-      if (ref.current.position.z < -35) {
+        const mesh = ref.current as THREE.Mesh;
+      if (mesh.position.z < -35) {
         api.position.set(0, 1, 20);
         api.velocity.set(0, 0, 0);
         api.angularVelocity.set(0, 0, 0);
@@ -129,13 +138,13 @@ function Ball({ onBallReset }) {
   
     return (
       <mesh 
-        ref={ref} 
+        ref={ref as any} 
         castShadow 
         onPointerDown={handleMouseDown}
         onPointerUp={handleMouseUp}
         onPointerMove={handleMouseMove}
         onPointerOut={() => {
-            if (isDragging) handleMouseUp({ clientX: initialMousePos.x, clientY: initialMousePos.y });
+            if (isDragging && initialMousePos) handleMouseUp({ clientX: initialMousePos.x, clientY: initialMousePos.y });
         }}
         onPointerEnter={() => { if (!isDragging && !thrown) document.body.style.cursor = 'grab'; }}
         onPointerLeave={() => { if (!isDragging) document.body.style.cursor = 'auto'; }}
@@ -146,28 +155,41 @@ function Ball({ onBallReset }) {
     );
   }
 
-function Pin({ id, position, onFall, isDown }) {
+interface PinProps {
+    id: number;
+    position: [number, number, number];
+    onFall: (id: number) => void;
+    isDown: boolean;
+}
+
+function Pin({ id, position, onFall, isDown }: PinProps) {
     const [ref] = useCylinder(() => ({ mass: 0.1, position }));
   
     useFrame(() => {
-      const angle = ref.current.rotation.x;
+      const angle = (ref.current as THREE.Mesh).rotation.x;
       if (!isDown && Math.abs(angle) > 1) {
         onFall(id);
       }
     });
   
     return (
-      <mesh ref={ref} castShadow>
+      <mesh ref={ref as any} castShadow>
         <cylinderGeometry args={[0.5, 0.5, 2, 32]} />
         <meshStandardMaterial color="white" />
       </mesh>
     );
   }
 
+interface PinState {
+    id: number;
+    position: [number, number, number];
+    isDown: boolean;
+}
+
 function BowlingAlley() {
   const [score, setScore] = useState(0);
 
-  const pinPositions = [
+  const pinPositions: [number, number, number][] = [
     [0, 1, -10],
     [-1.5, 1, -12],
     [1.5, 1, -12],
@@ -180,13 +202,13 @@ function BowlingAlley() {
     [4.5, 1, -16],
   ];
 
-  const [pins, setPins] = useState(() => pinPositions.map((position, i) => ({
+  const [pins, setPins] = useState<PinState[]>(() => pinPositions.map((position, i) => ({
     id: i,
     position,
     isDown: false,
   })));
 
-  const handlePinFall = (pinId) => {
+  const handlePinFall = (pinId: number) => {
     setPins(prevPins => {
         const newPins = prevPins.map(pin =>
           pin.id === pinId ? { ...pin, isDown: true } : pin
