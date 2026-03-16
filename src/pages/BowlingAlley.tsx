@@ -1,10 +1,14 @@
-import { Physics, usePlane, useSphere, useCylinder, useBox, PlaneProps } from '@react-three/cannon';
+import { Physics, usePlane, useSphere, useCylinder, useBox } from '@react-three/cannon';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars, Plane as DreiPlane } from '@react-three/drei';
 import { useState, useEffect } from 'react';
 import * as THREE from 'three';
 import BitmapText from './BitmapText';
 import Animal from './Animal';
+
+interface PlaneProps {
+    [key: string]: any;
+}
 
 function Ground(props: PlaneProps) {
   const [ref] = usePlane(() => ({ rotation: [-Math.PI / 2, 0, 0], ...props }))
