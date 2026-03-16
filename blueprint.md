@@ -1,20 +1,37 @@
-# Universal Wave Lab
+
+# Bowling Alley Game
 
 ## Overview
 
-The Universal Wave Lab is an interactive audio-visual experience that allows users to explore the relationship between sound and wave mechanics. It features a canvas that displays a series of waves, along with controls to manipulate their properties. The application also includes an audio component that generates sound based on the height of the waves, creating a synchronized and immersive experience.
+This project is an interactive 3D bowling game built with React, Three.js, and the react-three-fiber and react-three/cannon libraries. It provides a realistic bowling experience with physics-based interactions, a scoring system, and a reset mechanism.
 
 ## Features
 
-*   **Wave Visualization:** The application displays a series of 12 waves on a canvas, each with its own unique properties. Users can adjust the base frequency of the waves, as well as toggle between unison and spread frequencies.
-*   **Audio Generation:** The application uses the Web Audio API to generate sound based on the height of the waves. The pitch of the sound corresponds to the average height of the waves, creating a direct connection between the visual and auditory elements.
-*   **Recording:** Users can record their audio-visual creations and download them as a WebM video file. This allows them to save and share their work with others.
+*   **3D Bowling Alley:** A complete 3D environment with a lane, a bowling ball, and ten pins.
+*   **Golden Bowling Ball:** The bowling ball has a shiny, metallic gold finish for a premium look.
+*   **Physics-based Gameplay:** The game uses the `react-three/cannon` physics engine to simulate realistic collisions between the ball and the pins.
+*   **Dual-Control System:** The user can control the bowling ball using either the mouse or the keyboard.
+    *   **Mouse:** Click and drag the ball to position and throw it. The cursor provides visual feedback (`grab`/`grabbing`).
+    *   **Keyboard:** Use the arrow keys to move the ball left and right, and the spacebar to throw.
+*   **Scoring System:** The game keeps track of the number of pins knocked down and displays the score on the screen.
+*   **Custom Font:** The score is displayed using a custom-designed bitmap font for a unique visual style.
+*   **Reset Mechanism:** A "Reset Pins" button allows the user to start a new frame at any time.
 
-## Recent Changes
+## Current Request: New Features
 
-I have recently added the following features to the Universal Wave Lab:
+The user has requested the following new features to be added to the game:
 
-*   **Audio On/Off:** I have added a button to enable and disable the audio component. This gives users more control over the experience and allows them to focus on the visual elements if they prefer.
-*   **Volume Control:** I have added a volume slider to allow users to adjust the volume of the audio. This provides more granular control over the sound and allows users to customize the experience to their liking.
+1.  **Gutters:** Add gutters to the sides of the lane to control the ball and prevent it from falling off.
+2.  **Ball Pickup and Throw:** Implement a mechanism for the user to "pick up" the bowling ball and throw it with more control. This has been implemented with a dual-control system (mouse and keyboard).
+3.  **Pin-Collecting Animal:** Introduce an animated animal character that appears after a frame, collects the knocked-down pins, and stacks them, adding a fun and engaging visual element to the game.
+4.  **Golden Bowling Ball:** The user requested to change the bowling ball color to gold. This has been implemented.
 
-I believe that these changes will enhance the user experience and make the Universal Wave Lab a more engaging and interactive application. I am confident that users will enjoy the new features and that they will help to make the application a more valuable tool for exploring the relationship between sound and wave mechanics.
+### Plan for Implementation
+
+1.  **Add Gutters:** I will add two long, static physics bodies to the sides of the existing lane.
+2.  **Implement Ball Pickup:** I have re-implemented a drag-and-throw mechanic for the bowling ball using mouse events, while retaining the keyboard controls.
+3.  **Create Pin-Collecting Animal:**
+    *   Find a suitable 3D model for the animal.
+    *   Create an animation sequence for the animal to move, collect pins, and stack them.
+    *   Implement the state management and logic to trigger the animal's appearance and actions upon a reset.
+4.  **Golden Bowling Ball:** I have changed the `meshStandardMaterial` of the bowling ball to have a `color` of "gold" and a `metalness` of 0.5.
