@@ -1,7 +1,7 @@
 import { Physics, usePlane, useSphere, useCylinder, useBox } from '@react-three/cannon';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars, Plane as DreiPlane } from '@react-three/drei';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import BitmapText from './BitmapText';
 import Animal from './Animal';
@@ -106,6 +106,9 @@ function Ball({ onBallReset }: BallProps) {
             api.position.set(intersection.x, 1, intersection.z);
           }
       }
+
+    const pos = useRef([0, 0, 0]);
+    useEffect(() => api.position.subscribe(v => pos.current = v), [api]);
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
