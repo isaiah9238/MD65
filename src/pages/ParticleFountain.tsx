@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
-// @ts-ignore
+// @ts-expect-error -- no type definitions available
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
 import './ParticleFountain.css';
 

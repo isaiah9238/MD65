@@ -1,20 +1,19 @@
 import { Physics, usePlane, useSphere, useCylinder, useBox } from '@react-three/cannon';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars, Plane as DreiPlane } from '@react-three/drei';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, RefObject } from 'react';
 import * as THREE from 'three';
-import BitmapText from './BitmapText';
 import Animal from './Animal';
 import Scoreboard from '../components/Scoreboard';
 
 interface PlaneProps {
-    [key: string]: any;
+    [key: string]: unknown;
 }
 
 function Ground(props: PlaneProps) {
   const [ref] = usePlane(() => ({ rotation: [-Math.PI / 2, 0, 0], ...props }))
   return (
-    <mesh ref={ref as any} receiveShadow>
+    <mesh ref={ref as RefObject<THREE.Mesh>} receiveShadow>
       <planeGeometry args={[1000, 1000]} />
       <meshStandardMaterial color="#f0f0f0" />
     </mesh>
@@ -44,11 +43,11 @@ function Lane() {
         <planeGeometry args={[18, 60]} />
         <meshStandardMaterial color="#603030" />
       </DreiPlane>
-      <mesh ref={gutterLeftRef as any}>
+      <mesh ref={gutterLeftRef as RefObject<THREE.Mesh>}>
         <boxGeometry args={[1, 1, 60]} />
         <meshStandardMaterial color="#221111" />
       </mesh>
-      <mesh ref={gutterRightRef as any}>
+      <mesh ref={gutterRightRef as RefObject<THREE.Mesh>}>
         <boxGeometry args={[1, 1, 60]} />
         <meshStandardMaterial color="#221111" />
       </mesh>
@@ -66,7 +65,6 @@ function Ball({ onBallReset }: BallProps) {
     const [thrown, setThrown] = useState(false);
     const [isDragging, setIsDragging] = useState(false);
     const [initialMousePos, setInitialMousePos] = useState<{ x: number, y: number } | null>(null);
-    const currentPosition = new THREE.Vector3();
 
     interface MouseEvent {
         clientX: number;
@@ -112,6 +110,7 @@ function Ball({ onBallReset }: BallProps) {
     useEffect(() => api.position.subscribe(v => pos.current = v), [api]);
 
     useEffect(() => {
+        const currentPosition = new THREE.Vector3();
         const handleKeyDown = (e: KeyboardEvent) => {
             if (thrown) return;
 
@@ -131,7 +130,7 @@ function Ball({ onBallReset }: BallProps) {
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [api, thrown, ref, currentPosition]);
+    }, [api, thrown, ref]);
 
     useFrame(() => {
         const mesh = ref.current as THREE.Mesh;
@@ -146,11 +145,11 @@ function Ball({ onBallReset }: BallProps) {
   
     return (
       <mesh 
-        ref={ref as any} 
+        ref={ref as RefObject<THREE.Mesh>} 
         castShadow 
-        onPointerDown={handleMouseDown}
-        onPointerUp={handleMouseUp}
-        onPointerMove={handleMouseMove}
+        onPointerDown={handleMouseDown as (event: React.PointerEvent<THREE.Mesh>) => void}
+        onPointerUp={handleMouseUp as (event: React.PointerEvent<THREE.Mesh>) => void}
+        onPointerMove={handleMouseMove as (event: React.PointerEvent<THREE.Mesh>) => void}
         onPointerOut={() => {
             if (isDragging && initialMousePos) handleMouseUp({ clientX: initialMousePos.x, clientY: initialMousePos.y });
         }}
@@ -181,7 +180,7 @@ function Pin({ id, position, onFall, isDown }: PinProps) {
     });
   
     return (
-      <mesh ref={ref as any} castShadow>
+      <mesh ref={ref as RefObject<THREE.Mesh>} castShadow>
         <cylinderGeometry args={[0.5, 0.5, 2, 32]} />
         <meshStandardMaterial color="white" />
       </mesh>
@@ -253,7 +252,7 @@ function BowlingAlley() {
   const handleBallReset = () => {
     const { currentFrame, roll, pinsDown } = gameState;
     const newScores = [...gameState.scores];
-    let newTotalScore = gameState.totalScore;
+    const newTotalScore = gameState.totalScore;
     let newCurrentFrame = currentFrame;
     let newRoll = roll;
 
@@ -399,7 +398,7 @@ function BowlingAlley() {
           {pins.map(pin => (
             <Pin key={pin.id} id={pin.id} position={pin.position} onFall={handlePinFall} isDown={pin.isDown} />
           ))}
-          {showAnimal && <Animal fallenPins={pins.filter(p => p.isDown)} setPins={setPins} />}
+          {showAnimal && <Animal fallenPins={pins.filter(p => p.isDown)} />}
         </Physics>
       </Canvas>
     </div>

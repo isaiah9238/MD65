@@ -7,7 +7,6 @@ interface BitmapTextProps {
 
 const BitmapText: React.FC<BitmapTextProps> = ({ text }) => {
   const charWidth = 5;
-  const charHeight = 7;
   const charSpacing = 1;
   const scale = 5;
 

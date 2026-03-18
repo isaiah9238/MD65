@@ -1,0 +1,26 @@
+.solar-flyby-container {
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    color: #fff;
+    overflow: hidden;
+  }
+  
+  .overlay {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1;
+    font-family: 'Orbitron', sans-serif;
+  }
+  
+  .overlay h1 {
+    font-size: 3em;
+    margin: 0;
+  }
+  
+  .overlay p {
+    font-size: 1.2em;
+    margin: 0;
+  }
+  

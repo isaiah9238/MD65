@@ -40,22 +40,17 @@ This project is an interactive 3D bowling game built with React, Three.js, and t
 *   3D Torus
 *   Universal Wave Lab
 *   Warp Speed
+*   Solar Fly-by
 
 ## Current Request: New Features
 
 The user has requested the following new features to be added to the game:
 
-1.  **Gutters:** Add gutters to the sides of the lane to control the ball and prevent it from falling off.
-2.  **Ball Pickup and Throw:** Implement a mechanism for the user to "pick up" the bowling ball and throw it with more control. This has been implemented with a dual-control system (mouse and keyboard).
-3.  **Pin-Collecting Animal:** Introduce an animated animal character that appears after a frame, collects the knocked-down pins, and stacks them, adding a fun and engaging visual element to the game.
-4.  **Golden Bowling Ball:** The user requested to change the bowling ball color to gold. This has been implemented.
+1.  **Solar Fly-by:** Create a new, immersive 3D experience where you can pilot a spacecraft and fly by the sun and a nearby planet.
 
 ### Plan for Implementation
 
-1.  **Add Gutters:** I will add two long, static physics bodies to the sides of the existing lane.
-2.  **Implement Ball Pickup:** I have re-implemented a drag-and-throw mechanic for the bowling ball using mouse events, while retaining the keyboard controls.
-3.  **Create Pin-Collecting Animal:**
-    *   Find a suitable 3D model for the animal.
-    *   Create an animation sequence for the animal to move, collect pins, and stack them.
-    *   Implement the state management and logic to trigger the animal's appearance and actions upon a reset.
-4.  **Golden Bowling Ball:** I have changed the `meshStandardMaterial` of the bowling ball to have a `color` of "gold" and a `metalness` of 0.5.
+1.  **Create a realistic and detailed 3D model of the sun,** complete with a fiery, animated surface and solar flares.
+2.  **Design a unique and interesting planet** with its own distinct features, such as rings, craters, or a swirling atmosphere.
+3.  **Implement a "fly-by" camera animation** that takes you on a breathtaking journey past these celestial bodies.
+4.  **Add interactive controls** that allow you to look around and explore the scene as you fly through space.

@@ -22,7 +22,7 @@ const UniversalWaveLab = () => {
     let time = 0;
 
     if (isAudioOn) {
-      audioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)();
+      audioContextRef.current = new (window.AudioContext || (window as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
       oscillatorRef.current = audioContextRef.current.createOscillator();
       gainRef.current = audioContextRef.current.createGain();
       oscillatorRef.current.connect(gainRef.current);
