@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useBox } from '@react-three/cannon';
 import * as THREE from 'three';
@@ -11,35 +11,37 @@ interface Pin {
 
 interface AnimalProps {
   fallenPins: Pin[];
-  setPins: React.Dispatch<React.SetStateAction<Pin[]>>;
 }
 
-const Animal: React.FC<AnimalProps> = ({ fallenPins, setPins }) => {
+const Animal: React.FC<AnimalProps> = ({ fallenPins }) => {
   const [ref, api] = useBox(() => ({ mass: 1, position: [0, 1, -40] }));
-  const collectedPins = useRef<Pin[]>([]);
+  const [targets, setTargets] = useState<Pin[]>([]);
+  const [currentTarget, setCurrentTarget] = useState<Pin | null>(null);
 
   useEffect(() => {
-    collectedPins.current = fallenPins;
+    setTargets(fallenPins);
+    if (fallenPins.length > 0) {
+      setCurrentTarget(fallenPins[0]);
+    }
   }, [fallenPins]);
 
   useFrame(() => {
-    if (collectedPins.current.length > 0) {
-      const targetPin = collectedPins.current[0];
-      const targetPosition = new THREE.Vector3(...targetPin.position);
-
+    if (currentTarget) {
+      const targetPosition = new THREE.Vector3(...currentTarget.position);
       const currentPosition = new THREE.Vector3();
       (ref.current as THREE.Mesh).getWorldPosition(currentPosition);
 
-
-      const direction = targetPosition.clone().sub(currentPosition).normalize();
-      const speed = 0.1;
-
-      api.velocity.set(direction.x * speed, 0, direction.z * speed);
-
-      if (currentPosition.distanceTo(targetPosition) < 1) {
-        // Remove the pin from the scene
-        setPins((prevPins) => prevPins.filter(p => p.id !== targetPin.id));
-        collectedPins.current.shift();
+      if (currentPosition.distanceTo(targetPosition) > 1) {
+        const direction = targetPosition.clone().sub(currentPosition).normalize();
+        const speed = 5;
+        api.velocity.set(direction.x * speed, 0, direction.z * speed);
+      } else {
+        const currentTargetIndex = targets.findIndex(p => p.id === currentTarget.id);
+        if (currentTargetIndex < targets.length - 1) {
+          setCurrentTarget(targets[currentTargetIndex + 1]);
+        } else {
+            api.velocity.set(0,0,20);
+        }
       }
     }
   });

@@ -1,0 +1,32 @@
+
+.scoreboard {
+    background-color: #333;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    font-family: monospace;
+  }
+  
+  .scoreboard table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .scoreboard th, .scoreboard td {
+    border: 1px solid #555;
+    padding: 5px;
+    text-align: center;
+  }
+  
+  .scoreboard th {
+    background-color: #444;
+  }
+  
+  .scoreboard .roll {
+    width: 30px;
+    min-width: 30px;
+  }
+  
+  .scoreboard .score {
+    font-weight: bold;
+  }

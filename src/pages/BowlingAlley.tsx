@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import BitmapText from './BitmapText';
 import Animal from './Animal';
+import Scoreboard from '../components/Scoreboard';
 
 interface PlaneProps {
     [key: string]: any;
@@ -193,8 +194,29 @@ interface PinState {
     isDown: boolean;
 }
 
+interface Frame {
+    rolls: (number | string)[];
+    score: number | null;
+  }
+  
+  interface GameState {
+    scores: Frame[];
+    totalScore: number;
+    currentFrame: number;
+    roll: number;
+    pinsDown: number;
+  }
+
 function BowlingAlley() {
-  const [score, setScore] = useState(0);
+    const initialGameState: GameState = {
+        scores: Array(10).fill(null).map(() => ({ rolls: [], score: null })),
+        totalScore: 0,
+        currentFrame: 0,
+        roll: 0,
+        pinsDown: 0,
+      };
+
+  const [gameState, setGameState] = useState<GameState>(initialGameState);
 
   const pinPositions: [number, number, number][] = [
     [0, 1, -10],
@@ -221,7 +243,7 @@ function BowlingAlley() {
           pin.id === pinId ? { ...pin, isDown: true } : pin
         );
         const fallenPins = newPins.filter(p => p.isDown).length;
-        setScore(fallenPins);
+        setGameState(prev => ({ ...prev, pinsDown: fallenPins }));
         return newPins;
     });
   };
@@ -229,16 +251,126 @@ function BowlingAlley() {
   const [showAnimal, setShowAnimal] = useState(false);
 
   const handleBallReset = () => {
-      setShowAnimal(true);
+    const { currentFrame, roll, pinsDown } = gameState;
+    const newScores = [...gameState.scores];
+    let newTotalScore = gameState.totalScore;
+    let newCurrentFrame = currentFrame;
+    let newRoll = roll;
+
+    const pinsKnockedDown = pinsDown - (newScores[currentFrame]?.rolls[0] || 0);
+
+    newScores[currentFrame].rolls[newRoll] = pinsKnockedDown;
+
+    if (currentFrame < 9) {
+        if (newRoll === 0 && pinsKnockedDown === 10) { // Strike
+            newScores[currentFrame].rolls[0] = 'X';
+            newCurrentFrame++;
+            newRoll = 0;
+        } else if (newRoll === 1) {
+            const firstRoll = newScores[currentFrame].rolls[0] as number;
+            if (firstRoll + pinsKnockedDown === 10) { // Spare
+                newScores[currentFrame].rolls[1] = '/';
+            }    
+            newCurrentFrame++;
+            newRoll = 0;
+        } else {
+            newRoll++;
+        }
+    } else { // 10th frame
+        if (newRoll === 0) {
+            if (pinsKnockedDown === 10) newScores[currentFrame].rolls[0] = 'X';
+            newRoll++;
+        } else if (newRoll === 1) {
+            const firstRoll = newScores[currentFrame].rolls[0] as number;
+            if (firstRoll === 10) { // previous was a strike
+                if (pinsKnockedDown === 10) newScores[currentFrame].rolls[1] = 'X';
+                else newScores[currentFrame].rolls[1] = pinsKnockedDown;
+            } else if (firstRoll + pinsKnockedDown === 10) { // Spare
+                newScores[currentFrame].rolls[1] = '/';
+            }
+            newRoll++;
+        } else { // third roll
+            newScores[currentFrame].rolls[2] = pinsKnockedDown;
+            newCurrentFrame++; // End of game
+        }
+
+        if (newScores[currentFrame].rolls[0] !== 'X' && newScores[currentFrame].rolls[0] + (newScores[currentFrame].rolls[1] || 0) < 10) {
+            newCurrentFrame++; // End of game
+        }
+    }
+
+    // Calculate scores
+    let totalScore = 0;
+    for (let i = 0; i < 10; i++) {
+        const frame = newScores[i];
+        let frameScore: number | null = null;
+
+        if (frame.rolls.length > 0) {
+            if (i < 9) {
+                if (frame.rolls[0] === 'X') { // Strike
+                    const nextFrame = newScores[i+1];
+                    if(nextFrame && nextFrame.rolls.length > 0) {
+                        if (nextFrame.rolls[0] === 'X') {
+                            const nextNextFrame = newScores[i+2];
+                            if (nextNextFrame && nextNextFrame.rolls.length > 0) {
+                                frameScore = 10 + 10 + (nextNextFrame.rolls[0] as number);
+                            }
+                        } else if (nextFrame.rolls.length > 1) {
+                            frameScore = 10 + (nextFrame.rolls[0] as number) + (nextFrame.rolls[1] as number);
+                        }
+                    }
+                } else if (frame.rolls[1] === '/') { // Spare
+                    const nextFrame = newScores[i+1];
+                    if(nextFrame && nextFrame.rolls.length > 0) {
+                        frameScore = 10 + (nextFrame.rolls[0] as number);
+                    }
+                } else if (frame.rolls.length === 2) {
+                    frameScore = (frame.rolls[0] as number) + (frame.rolls[1] as number);
+                }
+            } else { // 10th frame
+                let lastFrameScore = 0;
+                if(frame.rolls[0] === 'X') lastFrameScore += 10;
+                else lastFrameScore += frame.rolls[0] as number;
+
+                if(frame.rolls[1] === 'X') lastFrameScore += 10;
+                else if (frame.rolls[1] === '/') lastFrameScore += 10 - (frame.rolls[0] as number);
+                else lastFrameScore += frame.rolls[1] as number;
+
+                if(frame.rolls[2]) lastFrameScore += frame.rolls[2] as number;
+
+                frameScore = lastFrameScore;
+            }
+        }
+        if(frameScore !== null) {
+            totalScore += frameScore;
+            newScores[i].score = totalScore;
+        } 
+    }
+
+    setGameState({
+        scores: newScores,
+        totalScore: newTotalScore,
+        currentFrame: newCurrentFrame,
+        roll: newRoll,
+        pinsDown: 0,
+    });
+
+    if (newCurrentFrame < 10) {
+        resetPinsForNewRoll();
+    } else {
+        setShowAnimal(true);
+    }
   }
 
-  const resetPins = () => {
-    setScore(0);
-    setPins(pinPositions.map((position, i) => ({
-        id: i,
-        position,
-        isDown: false,
-      })));
+  const resetPinsForNewRoll = () => {
+    if (gameState.roll === 0) {
+        setPins(pinPositions.map((position, i) => ({ id: i, position, isDown: false })));
+    }
+  }
+
+  const resetGame = () => {
+    setGameState(initialGameState);
+    setPins(pinPositions.map((position, i) => ({ id: i, position, isDown: false })));
     setShowAnimal(false);
   };
 
@@ -249,11 +381,11 @@ function BowlingAlley() {
             <p>Use the arrow keys to move the ball.</p>
             <p>Press the spacebar to throw.</p>
         </div>
-        <div style={{ position: 'absolute', top: 20, right: 20, zIndex: 1 }}>
-            <BitmapText text={`Score: ${score}`} />
+        <div style={{ position: 'absolute', top: 20, right: 20, zIndex: 1, width: 'calc(100% - 40px)', maxWidth: '800px' }}>
+            <Scoreboard scores={gameState.scores} totalScore={gameState.totalScore} />
         </div>
-        <button onClick={resetPins} style={{ position: 'absolute', top: 60, right: 20, zIndex: 1, padding: '10px 20px' }}>
-            Reset Pins
+        <button onClick={resetGame} style={{ position: 'absolute', top: 120, right: 20, zIndex: 1, padding: '10px 20px' }}>
+            New Game
         </button>
       <Canvas shadows>
         <OrbitControls />
