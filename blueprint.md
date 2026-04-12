@@ -42,15 +42,15 @@ This project is an interactive 3D bowling game built with React, Three.js, and t
 *   Warp Speed
 *   Solar Fly-by
 
-## Current Request: New Features
+## Current Request: Mantine Showcase
 
-The user has requested the following new features to be added to the game:
-
-1.  **Solar Fly-by:** Create a new, immersive 3D experience where you can pilot a spacecraft and fly by the sun and a nearby planet.
+The user has requested a new page to showcase the Mantine component library.
 
 ### Plan for Implementation
 
-1.  **Create a realistic and detailed 3D model of the sun,** complete with a fiery, animated surface and solar flares.
-2.  **Design a unique and interesting planet** with its own distinct features, such as rings, craters, or a swirling atmosphere.
-3.  **Implement a "fly-by" camera animation** that takes you on a breathtaking journey past these celestial bodies.
-4.  **Add interactive controls** that allow you to look around and explore the scene as you fly through space.
+1.  **Install Mantine:** Add the necessary Mantine dependencies to the project.
+2.  **Create Mantine Showcase Page:** Create a new page to demonstrate various Mantine components.
+3.  **Add Routing:** Add a new route for the Mantine showcase page in `App.tsx`.
+4.  **Style Components:** Apply modern design principles to the new components.
+5.  **Update App.tsx:** Add a link to the new page in the main navigation.
+6.  **Update blueprint.md:** Document the new Mantine showcase page and its features.

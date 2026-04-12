@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import Home from './pages/Home';
 import MuiShowcase from './pages/MuiShowcase';
+import MantineShowcase from './pages/MantineShowcase';
 import LightShow from './pages/LightShow';
 import AiLightShow from './pages/AiLightShow';
 import OpposingWaves from './pages/OpposingWaves';
@@ -35,6 +36,7 @@ function App() {
           <ul>
             <li><Link to="/"><FaHome /><span>Home</span></Link></li>
             <li><Link to="/mui"><FaPalette /><span>Material-UI</span></Link></li>
+            <li><Link to="/mantine"><FaPalette /><span>Mantine</span></Link></li>
             <li><Link to="/lightshow"><FaLightbulb /><span>Light Show</span></Link></li>
             <li><Link to="/ai-lightshow"><FaRobot /><span>AI Light Show</span></Link></li>
             <li><Link to="/opposing-waves"><FaWaveSquare /><span>Opposing Waves</span></Link></li>
@@ -61,6 +63,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/mui" element={<MuiShowcase />} />
+            <Route path="/mantine" element={<MantineShowcase />} />
             <Route path="/lightshow" element={<LightShow />} />
             <Route path="/ai-lightshow" element={<AiLightShow />} />
             <Route path="/opposing-waves" element={<OpposingWaves />} />
