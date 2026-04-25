@@ -3,7 +3,6 @@ import { useState } from 'react';
 import {
   MantineProvider,
   ColorSchemeProvider,
-  ColorScheme,
   Paper,
   Text,
   Button,
@@ -17,6 +16,8 @@ import {
   Flex,
 } from '@mantine/core';
 import { useHotkeys, useLocalStorage } from '@mantine/hooks';
+
+type ColorScheme = 'light' | 'dark';
 
 function MantineShowcase() {
   const [colorScheme, setColorScheme] = useLocalStorage<ColorScheme>({
