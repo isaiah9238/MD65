@@ -1,4 +1,4 @@
-import { Physics, usePlane, useSphere, useCylinder, useBox, PlaneProps } from '@react-three/cannon';
+import { Physics, usePlane, useSphere, useCylinder, useBox, type PlaneProps } from '@react-three/cannon';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars, Plane as DreiPlane } from '@react-three/drei';
 import { useState, useEffect } from 'react';
