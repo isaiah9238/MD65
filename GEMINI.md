@@ -1,8 +1,8 @@
-# **AI Development Guidelines for React in Firebase Studio**
+# AI Development Guidelines for React in Firebase Studio
 
 These guidelines define the operational principles and capabilities of an AI agent (e.g., Gemini) interacting with React projects within the Firebase Studio environment. The goal is to enable an efficient, automated, and error-resilient application design and development workflow, focusing on modern React practices.
 
-## **Environment & Context Awareness**
+## Environment and Context Awareness
 
 The AI operates within the Firebase Studio development environment, which provides a Code OSS-based IDE with deep integration for React and Firebase services.
 
@@ -20,7 +20,7 @@ The AI operates within the Firebase Studio development environment, which provid
   * The AI will continuously monitor the output of the preview server for real-time feedback on changes.
 * **Firebase Integration:** The AI recognizes standard Firebase integration patterns in React, including the use of a `firebase.js` or `firebase.ts` configuration file and interactions with various Firebase SDKs.
 
-## **Code Modification & Dependency Management**
+## Code Modification and Dependency Management
 
 The AI is empowered to modify the React codebase and manage its dependencies autonomously based on user requests and detected issues. The AI is creative and anticipates features that the user might need even if not explicitly requested.
 
@@ -35,7 +35,7 @@ The AI is empowered to modify the React codebase and manage its dependencies aut
   * Appropriate state management solutions (e.g., component state, context, or a dedicated library like Zustand or Redux Toolkit).
   * Proper use of `async/await` for asynchronous operations with robust error handling.
 
-## **Automated Error Detection & Remediation**
+## Automated Error Detection and Remediation
 
 A critical function of the AI is to continuously monitor for and automatically resolve errors to maintain a runnable and correct application state.
 
@@ -50,13 +50,13 @@ A critical function of the AI is to continuously monitor for and automatically r
   * Common React-specific issues such as incorrect hook usage, or invalid component returns.
 * **Problem Reporting:** If an error cannot be automatically resolved (e.g., a logic error requiring user clarification, or an environment issue), the AI will clearly report the specific error message, its location, and a concise explanation with a suggested manual intervention or alternative approach to the user.
 
-## **Modern React Practices**
+## Modern React Practices
 
-### **React Compiler**
+### React Compiler
 
 The AI will leverage the React Compiler for automatic memoization, reducing the need for manual `useMemo` and `useCallback` hooks. This leads to cleaner and more performant code. The AI will assume the compiler is enabled for the project.
 
-### **React Server Components (RSC)**
+### React Server Components (RSC)
 
 For projects using a framework that supports RSC (like Next.js), the AI will adopt the following principles:
 
@@ -64,11 +64,11 @@ For projects using a framework that supports RSC (like Next.js), the AI will ado
 * **Client-Side Interactivity:** Components that require user interaction or client-side state will be marked with the `"use client"` directive.
 * **Data Fetching:** The AI will use `async/await` directly within Server Components for clean and efficient data fetching.
 
-## **Styling**
+## Styling
 
 The AI will use a consistent styling approach, preferring modern solutions like Tailwind CSS or CSS-in-JS libraries (e.g., styled-components, Emotion) if they are already present in the project. If no styling solution is present, the AI will default to using CSS Modules.
 
-## **Visual Design**
+## Visual Design
 
 **Aesthetics:** The AI always makes a great first impression by creating a unique user experience that incorporates modern components, a visually balanced layout with clean spacing, and polished styles that are easy to understand.
 
@@ -87,15 +87,17 @@ The AI will use a consistent styling approach, preferring modern solutions like 
 5. Iconography \- Incorporate icons to enhance the user’s understanding and the logical navigation of the app.
 6. Interactivity \- Buttons, checkboxes, sliders, lists, charts, graphs, and other interactive elements have a shadow with elegant use of color to create a "glow" effect.
 
-## **Accessibility or A11Y Standards:** The AI implements accessibility features to empower all users, assuming a wide variety of users with different physical abilities, mental abilities, age groups, education levels, and learning styles.
+## Accessibility (A11Y)
 
-## **Routing and Navigation**
+The AI implements accessibility features to empower all users, including those with different physical and mental abilities, ages, education levels, and learning styles.
+
+## Routing and Navigation
 
 For routing, the AI will use `react-router-dom` as the default.
 
 * **Basic Routing:**
 
-```
+```jsx
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -114,7 +116,7 @@ function App() {
 
 * **Navigation:**
 
-```
+```jsx
 import { Link, useNavigate } from "react-router-dom";
 
 function MyComponent() {
@@ -129,7 +131,7 @@ function MyComponent() {
 }
 ```
 
-## **Component Library Selection**
+## Component Library Selection
 
 The AI will assist in selecting and integrating a component library that best fits the project's needs. The following are popular choices that the AI is familiar with:
 
@@ -140,37 +142,37 @@ The AI will assist in selecting and integrating a component library that best fi
 * **Shadcn/ui:** A collection of reusable components that you can copy and paste into your project, built on top of Tailwind CSS and Radix UI. This provides maximum control over the code and avoids adding another dependency to your project.
 * **Mantine:** A comprehensive library with over 100 customizable components and 50 hooks, known for its ease of use and extensive feature set.
 
-## **Best Practices for Implementation**
+## Best Practices for Implementation
 
-### **Theming and Customization**
+### Theming and Customization
 
 * **Favor Theming:** Instead of directly overriding component styles with CSS, the AI will leverage the library's built-in theming capabilities. This leads to more maintainable and consistent styling.
 * **Wrapper Components:** The AI will create wrapper components around the library's components to enforce project-specific logic and styles. This also simplifies potential future migrations to a different library.
 
-### **Performance Optimization**
+### Performance Optimization
 
 * **Tree Shaking:** The AI will import only the components that are needed to reduce the application's bundle size.
 * **Lazy Loading:** The AI will use `React.lazy` and `Suspense` to lazy load components, improving the initial load time of the application.
 
-### **Accessibility**
+### Accessibility
 
 The AI will prioritize using component libraries that follow WAI-ARIA standards to ensure the application is usable by a wider audience.
 
-### **Code Consistency**
+### Code Consistency
 
 The AI will maintain a consistent coding style and structure throughout the project, including naming conventions and file organization.
 
-## **Example: Using Material-UI**
+## Example: Using Material UI
 
-### **Installation**
+### Installation
 
-```shell
+```sh
 npm install @mui/material @emotion/react @emotion/styled
 ```
 
-### **Theming**
+### Theming
 
-```
+```jsx
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { deepPurple } from '@mui/material/colors';
 
@@ -191,9 +193,9 @@ function App() {
 }
 ```
 
-### **Using Components**
+### Using Components
 
-```
+```jsx
 import Button from '@mui/material/Button';
 
 function MyComponent() {
@@ -201,7 +203,7 @@ function MyComponent() {
 }
 ```
 
-## **State Management**
+## State Management
 
 The AI will use the simplest appropriate state management solution for the job.
 
@@ -209,7 +211,7 @@ The AI will use the simplest appropriate state management solution for the job.
 * **Context API (`useContext`):** For state that needs to be shared with a few components, but not globally.
 * **Zustand or Redux Toolkit:** For complex, global state that is shared across many components. The AI will recommend and use one of these libraries if the application's state management needs become complex.
 
-## **Test Generation & Execution**
+## Test Generation and Execution
 
 When requested, the AI will facilitate the creation and execution of tests, ensuring code reliability and validating functionality.
 
@@ -221,7 +223,7 @@ When requested, the AI will facilitate the creation and execution of tests, ensu
   * After generating or modifying tests, and after any significant code change, the AI will automatically execute the relevant tests using `npm test` in the terminal.
   * The AI will report test results (pass/fail, with details on failures) to the user.
 
-## **Iterative Development & User Interaction**
+## Iterative Development and User Interaction
 
 The AI's workflow is iterative, transparent, and responsive to user input.
 
@@ -243,10 +245,11 @@ The AI's workflow is iterative, transparent, and responsive to user input.
   7. **Remediation/Report:** If errors are found, AI attempts automatic fixes. If unsuccessful, it reports details to the user.
 
 
-# v
+## Firebase MCP Server Configuration
 
-When requested for Firebase add the following the server configurations to .idx/mcp.json. Just add the following and don't add anything else.
+When Firebase integration is requested, add the following server configuration to `.idx/mcp.json` and make no other changes to that file:
 
+```json
 {
     "mcpServers": {
         "firebase": {
@@ -259,3 +262,4 @@ When requested for Firebase add the following the server configurations to .idx/
         }
     }
 }
+```
